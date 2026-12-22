@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { TrackView } from "@/components/analytics";
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { WaitlistForm } from "@/components/public-form";
 import { WhatsappLink } from "@/components/whatsapp-link";
 import { getCourse, getCourses } from "@/lib/catalog";
 import { localize, localizeList } from "@/lib/localize";
+import { siteConfig } from "@/lib/config";
+import { env } from "@/lib/env";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = PageProps<"/[locale]/courses/[slug]">;
 
@@ -18,10 +22,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [{ slug }, locale] = await Promise.all([params, getLocale()]);
   const course = await getCourse(slug);
   if (!course) return {};
-  return {
+  return pageMetadata({
+    path: `/courses/${course.slug}`,
     title: localize(course.title, locale),
     description: localize(course.summary, locale),
-  };
+  });
 }
 
 export default async function CoursePage({ params }: Props) {
@@ -56,6 +61,21 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@type": "Course",
+          name: localize(course.title, locale),
+          description: localize(course.summary, locale),
+          inLanguage: locale === "en" ? "en" : "fr",
+          educationalLevel: t(course.level as "beginner"),
+          teaches: localizeList(course.outcomes, locale),
+          provider: {
+            "@type": "Organization",
+            name: siteConfig.name,
+            url: env.NEXT_PUBLIC_SITE_URL,
+          },
+        }}
+      />
       <TrackView event="view_course" course={course.slug} />
       <PageHeader
         title={localize(course.title, locale)}

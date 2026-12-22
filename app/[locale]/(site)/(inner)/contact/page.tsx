@@ -4,10 +4,15 @@ import { PageHeader } from "@/components/page-header";
 import { ContactForm } from "@/components/public-form";
 import { WhatsappLink } from "@/components/whatsapp-link";
 import { getWhatsappNumber } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Contact");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    path: "/contact",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function ContactPage() {

@@ -4,7 +4,7 @@
 
 Darija-first platform for Moroccan students learning Python, data and ML. `BUILD_BRIEF.md` is the source of truth. It is private: it exists only on the owner's machine and must never be committed. `docs/decisions.md` records where we differ from it.
 
-**Status:** Phase 1b (forms, consent, analytics). Next: 1c (Google login, dashboard, SEO). Build one phase at a time and stop after each with a demo checklist.
+**Status:** Phase 1c (Google login, dashboard, SEO), the last part of Phase 1. Next: Phase 2a (exercise engine). Build one phase at a time and stop after each with a demo checklist.
 
 ## Stack
 
@@ -29,6 +29,8 @@ Next.js 16 (App Router, Cache Components), React 19, strict TypeScript, Tailwind
 - Client Components only receive the message sections listed in `app/[locale]/layout.tsx`.
 - Public data is read through cached functions in `lib/catalog.ts` (refreshed about every hour). Prices and the WhatsApp number live in the database, never in code.
 - Style links as buttons with `buttonClass()`, not `buttonVariants()`, so conflicting classes are merged.
+- `proxy.ts` checks the session only on `/dashboard` and `/login`, so public pages stay static. Pages and actions must still verify the user with `supabase.auth.getClaims()`, never `getSession()`.
+- Indexable pages use `pageMetadata()` from `lib/seo.ts` and are listed in `app/sitemap.ts`. When a page gets Arabic text, add it to `arabicPaths`.
 - Public forms go through `handleForm()` in `app/actions/forms.ts`: hidden bot field, Zod validation, rate limit, then save. Error text is translated in the browser.
 - Analytics load only after consent, through `track()` in `lib/analytics.ts`. Never pass personal data to it, and never store anything on the device before consent. Update the privacy and cookie pages when this changes.
 - Colours follow the system light or dark setting. Amber (`signal`) is reserved for errors and notices.

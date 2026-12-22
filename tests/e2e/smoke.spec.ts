@@ -14,6 +14,7 @@ const paths = [
   "/privacy",
   "/refunds",
   "/cookies",
+  "/login",
 ];
 
 const horizontalOverflow = (page: Page) =>

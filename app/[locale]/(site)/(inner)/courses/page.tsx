@@ -3,10 +3,15 @@ import { getTranslations } from "next-intl/server";
 import { CourseCard } from "@/components/course-card";
 import { PageHeader } from "@/components/page-header";
 import { getCourses } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Courses");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    path: "/courses",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function CoursesPage() {

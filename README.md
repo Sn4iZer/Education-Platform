@@ -46,6 +46,10 @@ pnpm test:e2e
 
 Course outlines and starting prices live in `content/`. After editing them, run `pnpm db:content` to import them into the local database. The import updates courses but never changes a product that already exists.
 
+## Google login
+
+The Google client ID and secret are set in the Supabase dashboard, not in this repo. Supabase must also allow these return addresses: `<site>/auth/callback**`. Google login is off in local development; the tests use local accounts instead.
+
 ## Deployment
 
 Vercel builds a preview for each pull request and deploys `main` to production. Set these in the Vercel project:

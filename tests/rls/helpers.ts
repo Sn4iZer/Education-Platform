@@ -11,6 +11,9 @@ const status = JSON.parse(
 ) as Record<string, string>;
 
 export const dbUrl = status.DB_URL;
+export const apiUrl = status.API_URL;
+export const mailUrl = status.MAILPIT_URL;
+export const publishableKey = status.PUBLISHABLE_KEY;
 
 // These tests create users and data, so they must never reach a hosted project.
 for (const url of [status.API_URL, dbUrl]) {
@@ -50,7 +53,7 @@ export async function createUser(metadata: Record<string, string> = {}) {
   const client = createVisitor();
   const signIn = await client.auth.signInWithPassword({ email, password });
   if (signIn.error) throw signIn.error;
-  return { id: data.user.id, client };
+  return { id: data.user.id, client, credentials: { email, password } };
 }
 
 export async function deleteUsers() {
