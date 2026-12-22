@@ -43,3 +43,13 @@ Decisions made while building. Where they differ from the private build brief, t
 | Joining the waitlist twice looks the same as joining once                           | Nobody can check whether an email is registered                                                                  |
 | Forms use React and Zod, not react-hook-form                                        | They are short, and this avoids a dependency                                                                     |
 | New leads are read in the Supabase dashboard for now                                | Admin pages come later, and email alerts need a domain                                                           |
+
+## Phase 1c (2026-12-22)
+
+| Decision                                                                           | Why                                                           |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| The session is checked only on account pages                                       | Public pages stay static, fast and cacheable                  |
+| The header always says "log in"; signed-in visitors are sent on to their dashboard | Showing the login state would make every page dynamic         |
+| Untranslated Arabic pages use the French page as canonical                         | Avoids duplicate French content under `/ar` in search results |
+| Course structured data has no price or dates                                       | Enrolment is not open, so there is nothing true to state yet  |
+| Accounts are deleted by hand on request                                            | A self-service button comes with account settings             |
