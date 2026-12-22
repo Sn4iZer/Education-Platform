@@ -54,8 +54,10 @@ jobs:
       - name: Use the local database for the build
         run: |
           pnpm --silent exec supabase status -o json 2>/dev/null \
-            | jq -r '"NEXT_PUBLIC_SUPABASE_URL=\(.API_URL)", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=\(.PUBLISHABLE_KEY)"' \
+            | jq -r '"NEXT_PUBLIC_SUPABASE_URL=\(.API_URL)", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=\(.PUBLISHABLE_KEY)", "SUPABASE_SECRET_KEY=\(.SECRET_KEY)"' \
             > .env.local
+          echo 'NEXT_PUBLIC_POSTHOG_KEY=phc_test' >> .env.local
+          echo 'NEXT_PUBLIC_POSTHOG_HOST=http://localhost:3000/posthog-test' >> .env.local
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e

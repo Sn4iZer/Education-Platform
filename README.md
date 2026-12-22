@@ -12,7 +12,7 @@ pnpm db:start
 pnpm db:content
 ```
 
-Copy `.env.example` to `.env.local`, then fill in the publishable key printed by `pnpm exec supabase status`.
+Copy `.env.example` to `.env.local`, then fill in the publishable and secret keys printed by `pnpm exec supabase status`.
 
 ```sh
 pnpm dev
@@ -53,3 +53,5 @@ Vercel builds a preview for each pull request and deploys `main` to production. 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - `NEXT_PUBLIC_SITE_URL`
+- `SUPABASE_SECRET_KEY` (sensitive; the waitlist and contact forms need it)
+- `NEXT_PUBLIC_POSTHOG_KEY` and `NEXT_PUBLIC_POSTHOG_HOST` (optional; analytics and the consent banner stay off without a key)

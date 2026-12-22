@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Analytics } from "@/components/analytics";
 import { getDirection, routing } from "@/i18n/routing";
 import { siteConfig } from "@/lib/config";
 import { env } from "@/lib/env";
@@ -42,7 +43,7 @@ export default async function LocaleLayout({
 }: LayoutProps<"/[locale]">) {
   const [locale, messages] = await Promise.all([getLocale(), getMessages()]);
   // Only what Client Components use is sent to the browser.
-  const { Common, LanguageSwitcher, Practice } = messages;
+  const { Common, Consent, Forms, LanguageSwitcher, Practice } = messages;
 
   return (
     <html
@@ -52,9 +53,10 @@ export default async function LocaleLayout({
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider
-          messages={{ Common, LanguageSwitcher, Practice }}
+          messages={{ Common, Consent, Forms, LanguageSwitcher, Practice }}
         >
           {children}
+          <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>

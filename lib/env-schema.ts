@@ -6,6 +6,14 @@ const publicEnvSchema = z.object({
     .string()
     .startsWith("sb_publishable_", "must be a publishable key"),
   NEXT_PUBLIC_SITE_URL: z.url().default("http://localhost:3000"),
+  // Analytics stay off, with no consent banner, until a key is set.
+  NEXT_PUBLIC_POSTHOG_KEY: z
+    .union([
+      z.literal(""),
+      z.string().startsWith("phc_", "must be a PostHog project key"),
+    ])
+    .optional(),
+  NEXT_PUBLIC_POSTHOG_HOST: z.union([z.literal(""), z.url()]).optional(),
 });
 
 const serverEnvSchema = z.object({

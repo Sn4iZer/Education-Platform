@@ -87,7 +87,7 @@
     "minutes": "{count} min",
     "details": "Voir le programme",
     "joinTitle": "Envie de participer au premier groupe ?",
-    "joinBody": "Les dates ne sont pas encore fixées. Écris-nous pour dire que tu es intéressé et poser tes questions."
+    "joinBody": "Les dates ne sont pas encore fixées. Laisse ton adresse et on te préviendra."
   },
   "Practice": {
     "title": "Exercices de Python",
@@ -138,7 +138,7 @@
       },
       {
         "q": "Quand commence le premier groupe ?",
-        "a": "La date n'est pas encore fixée. Écris-nous sur WhatsApp et on te préviendra."
+        "a": "La date n'est pas encore fixée. Inscris-toi à la liste d'attente sur la page du cours et on te préviendra."
       },
       {
         "q": "Comment se passe le paiement ?",
@@ -152,10 +152,10 @@
   },
   "Contact": {
     "title": "Contact",
-    "description": "Le plus simple est de nous écrire sur WhatsApp.",
+    "description": "Écris-nous ici ou sur WhatsApp.",
     "body": "Décris ton niveau, ce que tu étudies et ce qui te bloque. Si tu as une erreur, copie le message complet.",
     "phone": "Numéro",
-    "unavailable": "Le contact WhatsApp sera bientôt disponible."
+    "whatsappTitle": "Tu préfères WhatsApp ?"
   },
   "Legal": {
     "draft": "Version provisoire, à valider avant l'ouverture des inscriptions.",
@@ -188,8 +188,20 @@
       "title": "Politique de confidentialité",
       "sections": [
         {
-          "title": "Aujourd'hui",
-          "body": "Le site ne propose pas encore de compte ni de formulaire et n'utilise pas d'outil de mesure d'audience."
+          "title": "Les formulaires",
+          "body": "La liste d'attente enregistre ton adresse e-mail, ta langue et, si tu le donnes, ton numéro. Le formulaire de contact enregistre aussi ton nom et ton message. On s'en sert pour te répondre et te parler du cours choisi."
+        },
+        {
+          "title": "D'où tu viens",
+          "body": "Avec un formulaire, on reçoit aussi la page par laquelle tu es arrivé, le site précédent et les étiquettes du lien, par exemple « tiktok ». Cela nous aide à savoir quelles vidéos sont utiles."
+        },
+        {
+          "title": "Protection contre les abus",
+          "body": "Pour limiter les envois automatiques, on garde pendant environ un jour une empreinte chiffrée de ton adresse IP, pas l'adresse elle-même."
+        },
+        {
+          "title": "Mesure d'audience",
+          "body": "Si tu acceptes, PostHog mesure les pages vues et quelques actions, comme un clic sur WhatsApp. On ne lui envoie ni ton nom, ni ton adresse e-mail, ni tes messages."
         },
         {
           "title": "WhatsApp",
@@ -222,12 +234,16 @@
       "title": "Politique relative aux cookies",
       "sections": [
         {
-          "title": "Cookie nécessaire",
-          "body": "Un cookie retient la langue que tu as choisie. Il ne sert pas à te suivre."
+          "title": "Ce qui est nécessaire",
+          "body": "Un cookie retient la langue que tu as choisie, et ton navigateur garde ta réponse sur la mesure d'audience. Rien de cela ne sert à te suivre."
         },
         {
-          "title": "Mesure d'audience",
-          "body": "Aucun cookie de mesure d'audience ou de publicité n'est utilisé pour le moment. Si cela change, ton accord te sera demandé avant."
+          "title": "Avec ton accord",
+          "body": "Si tu acceptes la mesure d'audience, PostHog et le site gardent dans ton navigateur un identifiant anonyme et la façon dont tu es arrivé ici. Si tu refuses, rien n'est enregistré pour cela."
+        },
+        {
+          "title": "Changer d'avis",
+          "body": "Tu peux modifier ta réponse à tout moment avec « Gérer mon choix », en bas de chaque page."
         }
       ]
     }
@@ -235,5 +251,41 @@
   "NotFound": {
     "title": "Cette page n'existe pas",
     "description": "Le lien est peut-être ancien ou mal copié."
+  },
+  "Consent": {
+    "title": "Mesure d'audience",
+    "description": "Peut-on mesurer quelles pages sont utiles ? Rien n'est envoyé sans ton accord.",
+    "details": "En savoir plus",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "settings": "Gérer mon choix"
+  },
+  "Forms": {
+    "fields": {
+      "name": "Nom",
+      "email": "Adresse e-mail",
+      "phone": "Téléphone (facultatif)",
+      "message": "Message"
+    },
+    "sending": "Envoi...",
+    "privacyLink": "Politique de confidentialité",
+    "waitlist": {
+      "submit": "Rejoindre la liste d'attente",
+      "success": "C'est noté. On t'écrira quand les dates seront fixées.",
+      "privacy": "On utilise tes coordonnées uniquement pour te parler de ce cours."
+    },
+    "contact": {
+      "submit": "Envoyer le message",
+      "success": "Message reçu. On te répondra par e-mail.",
+      "privacy": "On utilise ces informations uniquement pour te répondre."
+    },
+    "errors": {
+      "name": "Écris ton nom (2 caractères minimum).",
+      "email": "Vérifie l'adresse, par exemple nom@exemple.com.",
+      "phone": "Vérifie le numéro, par exemple 06 12 34 56 78.",
+      "message": "Écris un message d'au moins 10 caractères.",
+      "rateLimited": "Trop d'envois d'affilée. Réessaie dans 10 minutes.",
+      "unavailable": "L'envoi n'a pas fonctionné. Réessaie, ou écris-nous sur WhatsApp."
+    }
   }
 }

@@ -31,3 +31,15 @@ Decisions made while building. Where they differ from the private build brief, t
 | Exercises are listed but cannot be opened yet                                               | The in-browser editor is Phase 2a, and the pages say so |
 | Unknown course URLs may return status 200 on first visit                                    | Next.js streams these pages; they carry `noindex`       |
 | Google login comes first; email links wait for a domain                                     | Login emails need a verified sender domain              |
+
+## Phase 1b (2026-12-22)
+
+| Decision                                                                            | Why                                                                                                              |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Rate limits are counted in Postgres, 5 attempts per form every 10 minutes           | Free, and works across serverless instances. The limit is per connection, so people sharing one network share it |
+| IP addresses are stored only as keyed hashes, deleted after about a day             | Limits abuse without keeping addresses                                                                           |
+| Visit sources (UTM, referrer) stay in memory until consent, but are sent with forms | Shows which videos work without storing anything on the device; stated in the privacy policy                     |
+| PostHog runs without cookies, autocapture, recordings or surveys                    | Only page views and named events are needed                                                                      |
+| Joining the waitlist twice looks the same as joining once                           | Nobody can check whether an email is registered                                                                  |
+| Forms use React and Zod, not react-hook-form                                        | They are short, and this avoids a dependency                                                                     |
+| New leads are read in the Supabase dashboard for now                                | Admin pages come later, and email alerts need a domain                                                           |
