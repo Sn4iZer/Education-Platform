@@ -4,7 +4,7 @@
 
 Darija-first platform for Moroccan students learning Python, data and ML. `BUILD_BRIEF.md` is the source of truth. It is private: it exists only on the owner's machine and must never be committed. `docs/decisions.md` records where we differ from it.
 
-**Status:** Phase 1a (public pages). Next: 1b (forms, consent, analytics), then 1c (login, dashboard, SEO). Build one phase at a time and stop after each with a demo checklist.
+**Status:** Phase 1b (forms, consent, analytics). Next: 1c (Google login, dashboard, SEO). Build one phase at a time and stop after each with a demo checklist.
 
 ## Stack
 
@@ -29,6 +29,8 @@ Next.js 16 (App Router, Cache Components), React 19, strict TypeScript, Tailwind
 - Client Components only receive the message sections listed in `app/[locale]/layout.tsx`.
 - Public data is read through cached functions in `lib/catalog.ts` (refreshed about every hour). Prices and the WhatsApp number live in the database, never in code.
 - Style links as buttons with `buttonClass()`, not `buttonVariants()`, so conflicting classes are merged.
+- Public forms go through `handleForm()` in `app/actions/forms.ts`: hidden bot field, Zod validation, rate limit, then save. Error text is translated in the browser.
+- Analytics load only after consent, through `track()` in `lib/analytics.ts`. Never pass personal data to it, and never store anything on the device before consent. Update the privacy and cookie pages when this changes.
 - Colours follow the system light or dark setting. Amber (`signal`) is reserved for errors and notices.
 - Pages live in `app/[locale]`. Use `Link` and navigation helpers from `@/i18n/navigation`.
 - Use logical Tailwind classes (`ms-`, `pe-`, `text-start`) so RTL works. Design at 360 px first.
