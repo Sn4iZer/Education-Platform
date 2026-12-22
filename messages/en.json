@@ -1,0 +1,15 @@
+{
+  "Metadata": {
+    "description": "Learn Python, data and machine learning."
+  },
+  "Home": {
+    "title": "Coming soon",
+    "description": "A platform to learn Python, data and machine learning, designed for Moroccan students."
+  },
+  "LanguageSwitcher": {
+    "label": "Choose a language",
+    "fr": "Français",
+    "en": "English",
+    "ar": "العربية"
+  }
+}
