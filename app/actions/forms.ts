@@ -3,12 +3,8 @@
 import type { z } from "zod";
 import type { Attribution } from "@/lib/attribution";
 import { parseAttribution } from "@/lib/attribution-schema";
-import {
-  contactSchema,
-  waitlistSchema,
-  type FieldName,
-  type FormState,
-} from "@/lib/forms";
+import type { FieldName, FormState } from "@/lib/form-state";
+import { contactSchema, waitlistSchema } from "@/lib/forms";
 import { isWithinRateLimit } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 

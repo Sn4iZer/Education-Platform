@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
-import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import {
   isAnalyticsEnabled,
@@ -12,6 +11,7 @@ import {
   type AnalyticsEvent,
 } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
+import { buttonClass } from "@/lib/button-class";
 import {
   reopenConsent,
   setConsent,
@@ -56,26 +56,26 @@ function ConsentBanner() {
         </Link>
       </p>
       <div className="mt-3 grid grid-cols-2 gap-2">
-        <Button
-          variant="outline"
-          size="xl"
+        <button
+          type="button"
+          className={buttonClass({ variant: "outline" })}
           onClick={() => {
             setConsent("denied");
             void stopAnalytics();
           }}
         >
           {t("decline")}
-        </Button>
-        <Button
-          variant="outline"
-          size="xl"
+        </button>
+        <button
+          type="button"
+          className={buttonClass({ variant: "outline" })}
           onClick={() => {
             setConsent("granted");
             void startAnalytics();
           }}
         >
           {t("accept")}
-        </Button>
+        </button>
       </div>
     </section>
   );

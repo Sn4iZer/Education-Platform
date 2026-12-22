@@ -13,6 +13,27 @@ describe("parsePublicEnv", () => {
     );
   });
 
+  it.each([undefined, "", "http://localhost:3000"])(
+    "uses the Vercel domain when the site URL is %o",
+    (configured) => {
+      const env = parsePublicEnv({
+        ...valid,
+        NEXT_PUBLIC_SITE_URL: configured,
+        VERCEL_PROJECT_PRODUCTION_URL: "site.vercel.app",
+      });
+      expect(env.NEXT_PUBLIC_SITE_URL).toBe("https://site.vercel.app");
+    },
+  );
+
+  it("prefers a configured domain over the Vercel one", () => {
+    const env = parsePublicEnv({
+      ...valid,
+      NEXT_PUBLIC_SITE_URL: "https://example.com",
+      VERCEL_PROJECT_PRODUCTION_URL: "site.vercel.app",
+    });
+    expect(env.NEXT_PUBLIC_SITE_URL).toBe("https://example.com");
+  });
+
   it("names the variable that is missing", () => {
     expect(() =>
       parsePublicEnv({ ...valid, NEXT_PUBLIC_SUPABASE_URL: undefined }),
