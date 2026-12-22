@@ -45,14 +45,14 @@ isOneToOne: false
                   ]
                 },"courses": {
                   Row: {
-                    "created_at": string,"duration_weeks": number | null,"id": string,"is_published": boolean,"level": string,"position": number,"sessions_per_week": number | null,"slug": string,"summary": NonNullable<Json>,"title": NonNullable<Json>,"updated_at": string
+                    "created_at": string,"duration_weeks": number | null,"id": string,"is_published": boolean,"level": string,"outcomes": NonNullable<Json>,"position": number,"prerequisites": NonNullable<Json>,"sessions_per_week": number | null,"slug": string,"summary": NonNullable<Json>,"title": NonNullable<Json>,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"duration_weeks"?: number | null,"id"?: string,"is_published"?: boolean,"level"?: string,"position"?: number,"sessions_per_week"?: number | null,"slug": string,"summary"?: NonNullable<Json>,"title": NonNullable<Json>,"updated_at"?: string
+                    "created_at"?: string,"duration_weeks"?: number | null,"id"?: string,"is_published"?: boolean,"level"?: string,"outcomes"?: NonNullable<Json>,"position"?: number,"prerequisites"?: NonNullable<Json>,"sessions_per_week"?: number | null,"slug": string,"summary"?: NonNullable<Json>,"title": NonNullable<Json>,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"duration_weeks"?: number | null,"id"?: string,"is_published"?: boolean,"level"?: string,"position"?: number,"sessions_per_week"?: number | null,"slug"?: string,"summary"?: NonNullable<Json>,"title"?: NonNullable<Json>,"updated_at"?: string
+                    "created_at"?: string,"duration_weeks"?: number | null,"id"?: string,"is_published"?: boolean,"level"?: string,"outcomes"?: NonNullable<Json>,"position"?: number,"prerequisites"?: NonNullable<Json>,"sessions_per_week"?: number | null,"slug"?: string,"summary"?: NonNullable<Json>,"title"?: NonNullable<Json>,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -230,6 +230,40 @@ isOneToOne: false
       referencedRelation: "courses"
       referencedColumns: ["id"]
     }
+                  ]
+                },"prices": {
+                  Row: {
+                    "active": boolean,"amount_minor": number,"created_at": string,"currency": string,"id": string,"interval": string,"product_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"amount_minor": number,"created_at"?: string,"currency": string,"id"?: string,"interval"?: string,"product_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"amount_minor"?: number,"created_at"?: string,"currency"?: string,"id"?: string,"interval"?: string,"product_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "prices_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"products": {
+                  Row: {
+                    "active": boolean,"created_at": string,"description": NonNullable<Json>,"id": string,"kind": string,"name": NonNullable<Json>,"position": number,"slug": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"created_at"?: string,"description"?: NonNullable<Json>,"id"?: string,"kind": string,"name": NonNullable<Json>,"position"?: number,"slug": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"created_at"?: string,"description"?: NonNullable<Json>,"id"?: string,"kind"?: string,"name"?: NonNullable<Json>,"position"?: number,"slug"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"profiles": {
                   Row: {

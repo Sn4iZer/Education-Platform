@@ -2,9 +2,9 @@
 
 # Education Platform
 
-Darija-first platform for Moroccan students learning Python, data and ML. `BUILD_BRIEF.md` is the source of truth; `docs/decisions.md` records where we differ from it.
+Darija-first platform for Moroccan students learning Python, data and ML. `BUILD_BRIEF.md` is the source of truth. It is private: it exists only on the owner's machine and must never be committed. `docs/decisions.md` records where we differ from it.
 
-**Status:** Phase 0 (foundation). Build one phase at a time and stop after each with a demo checklist.
+**Status:** Phase 1a (public pages). Next: 1b (forms, consent, analytics), then 1c (login, dashboard, SEO). Build one phase at a time and stop after each with a demo checklist.
 
 ## Stack
 
@@ -25,7 +25,11 @@ Next.js 16 (App Router, Cache Components), React 19, strict TypeScript, Tailwind
 
 ## Conventions
 
-- All UI text lives in `messages/{fr,en,ar}.json` with identical keys. No hard-coded text.
+- All UI text lives in `messages/{fr,en,ar}.json`. French and English have identical keys. Arabic may omit whole sections, which then show in French.
+- Client Components only receive the message sections listed in `app/[locale]/layout.tsx`.
+- Public data is read through cached functions in `lib/catalog.ts` (refreshed about every hour). Prices and the WhatsApp number live in the database, never in code.
+- Style links as buttons with `buttonClass()`, not `buttonVariants()`, so conflicting classes are merged.
+- Colours follow the system light or dark setting. Amber (`signal`) is reserved for errors and notices.
 - Pages live in `app/[locale]`. Use `Link` and navigation helpers from `@/i18n/navigation`.
 - Use logical Tailwind classes (`ms-`, `pe-`, `text-start`) so RTL works. Design at 360 px first.
 - The brand name comes from `lib/config.ts`.
@@ -38,6 +42,7 @@ Next.js 16 (App Router, Cache Components), React 19, strict TypeScript, Tailwind
 - Client roles only read (plus their own profile fields). Other writes go through server code using `createAdminClient()`, after checking the caller.
 - RLS helpers live in the `private` schema, which is not exposed by the API.
 - This repo is public. Never commit paid lessons, exercises, tests or solutions; they belong in a separate private repo (to be set up before Phase 2).
+- After `pnpm db:reset`, run `pnpm db:content` to import `content/` (course outlines, starting prices).
 - Never send solutions to the client. Never expose or commit `SUPABASE_SECRET_KEY`.
 - Ask the owner before changing the hosted Supabase project.
 

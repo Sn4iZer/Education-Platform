@@ -1,0 +1,43 @@
+# Starting values only. Once a product exists in the database, the import never
+# overwrites it, so prices edited there are safe. Amounts are in MAD.
+- slug: self-study
+  kind: self_study
+  name: { fr: Accès Pro, en: Pro access }
+  description:
+    fr: Tous les exercices et les notes de cours, à ton rythme.
+    en: Every exercise and all course notes, at your own pace.
+  prices:
+    - { amount: 99, interval: month }
+    - { amount: 249, interval: quarter }
+- slug: python-basics-cohort
+  kind: cohort
+  name: { fr: Cours en petit groupe, en: Small-group course }
+  description:
+    fr: 8 semaines de Python avec une séance en direct par semaine, des résumés écrits et les exercices.
+    en: 8 weeks of Python with one live session a week, written recaps and the exercises.
+  prices:
+    - { amount: 700 }
+- slug: study-group
+  kind: group
+  name: { fr: Groupe d'étude, en: Study group }
+  description:
+    fr: 4 à 8 étudiants qui avancent ensemble, avec un suivi régulier.
+    en: 4 to 8 students working together, with regular guidance.
+  prices:
+    - { amount: 350, interval: month }
+- slug: one-on-one
+  kind: one_on_one
+  name: { fr: Séance individuelle, en: One-on-one session }
+  description:
+    fr: 60 minutes sur le sujet qui te bloque.
+    en: 60 minutes on whatever has you stuck.
+  prices:
+    - { amount: 250 }
+- slug: project-coaching
+  kind: coaching
+  name: { fr: Accompagnement de projet, en: Project coaching }
+  description:
+    fr: 3 à 4 séances et une relecture de ton code. Tu construis ton projet, on te guide.
+    en: 3 to 4 sessions and a code review. You build your project, we guide you.
+  prices:
+    - { amount: 1000 }

@@ -1,15 +1,239 @@
 {
   "Metadata": {
-    "description": "Apprends Python, la data et le machine learning."
-  },
-  "Home": {
-    "title": "Bientôt disponible",
-    "description": "Une plateforme pour apprendre Python, la data et le machine learning, pensée pour les étudiants marocains."
+    "description": "Apprends Python, la data et le machine learning avec des explications claires, pensées pour les étudiants au Maroc."
   },
   "LanguageSwitcher": {
     "label": "Choisir la langue",
     "fr": "Français",
     "en": "English",
     "ar": "العربية"
+  },
+  "Nav": {
+    "label": "Navigation principale",
+    "skip": "Aller au contenu",
+    "courses": "Cours",
+    "practice": "Exercices",
+    "pricing": "Tarifs",
+    "faq": "FAQ"
+  },
+  "Footer": {
+    "label": "Liens du site",
+    "tagline": "Python, data et ML, expliqués clairement.",
+    "about": "À propos",
+    "contact": "Contact",
+    "terms": "Conditions",
+    "privacy": "Confidentialité",
+    "refunds": "Remboursements",
+    "cookies": "Cookies"
+  },
+  "Common": {
+    "practiceCta": "Voir les exercices gratuits",
+    "coursesCta": "Voir les cours",
+    "whatsappCta": "Poser une question sur WhatsApp",
+    "whatsappMessage": "Bonjour, j'ai une question sur les cours de Python.",
+    "free": "Gratuit",
+    "locked": "Réservé aux inscrits",
+    "backHome": "Retour à l'accueil",
+    "untranslated": "Cette page n'est pas encore disponible en arabe."
+  },
+  "Home": {
+    "title": "Apprends Python sans rester bloqué.",
+    "description": "Des explications en darija et en français, des exercices courts et quelqu'un à qui poser tes questions. Pour les étudiants au Maroc.",
+    "status": "La plateforme est en construction. Le catalogue est ouvert, les exercices interactifs arrivent ensuite.",
+    "codeLabel": "Exemple de programme Python avec une erreur à la ligne 2",
+    "explainTitle": "Ce que ça veut dire",
+    "explainBody": "Il manque les deux-points à la fin de la ligne 2. En Python, chaque if se termine par « : ».",
+    "howTitle": "Comment ça marche",
+    "how": [
+      {
+        "title": "Tu lis une leçon courte",
+        "body": "Une idée à la fois, avec un exemple que tu peux refaire."
+      },
+      {
+        "title": "Tu écris du code",
+        "body": "Des exercices du plus simple au plus difficile, directement dans le navigateur dès leur ouverture."
+      },
+      {
+        "title": "Tu demandes quand ça bloque",
+        "body": "Une vraie personne répond, en darija ou en français."
+      }
+    ],
+    "coursesTitle": "Commence par les bases",
+    "practiceTitle": "La première semaine est gratuite",
+    "practiceBody": "Affichage, variables, calculs, saisie : voici par où tu vas commencer.",
+    "askTitle": "Une question avant de te lancer ?",
+    "askBody": "Dis-nous ce que tu étudies et où tu bloques. On te dira honnêtement si le cours est fait pour toi."
+  },
+  "Start": {
+    "title": "Tu veux commencer par quoi ?",
+    "description": "Python, data et ML pour les étudiants au Maroc."
+  },
+  "Courses": {
+    "title": "Les cours",
+    "description": "Chaque cours part d'un niveau clair et se termine par un projet que tu as construit."
+  },
+  "Course": {
+    "level": "Niveau",
+    "beginner": "Débutant",
+    "intermediate": "Intermédiaire",
+    "advanced": "Avancé",
+    "duration": "Durée",
+    "weeks": "{count, plural, one {# semaine} other {# semaines}}",
+    "rhythm": "Rythme",
+    "sessions": "{count, plural, one {# séance par semaine} other {# séances par semaine}}",
+    "outcomes": "Ce que tu sauras faire",
+    "prerequisites": "Ce qu'il te faut",
+    "syllabus": "Programme",
+    "minutes": "{count} min",
+    "details": "Voir le programme",
+    "joinTitle": "Envie de participer au premier groupe ?",
+    "joinBody": "Les dates ne sont pas encore fixées. Écris-nous pour dire que tu es intéressé et poser tes questions."
+  },
+  "Practice": {
+    "title": "Exercices de Python",
+    "description": "Le catalogue des exercices. L'éditeur pour les résoudre dans le navigateur arrive dans la prochaine version.",
+    "difficulty": "Difficulté",
+    "topic": "Sujet",
+    "all": "Tous",
+    "level": "Niveau {level} sur 5",
+    "count": "{count, plural, =0 {Aucun exercice} one {# exercice} other {# exercices}}",
+    "empty": "Aucun exercice ne correspond à ces filtres.",
+    "reset": "Effacer les filtres"
+  },
+  "Pricing": {
+    "title": "Les tarifs",
+    "description": "La première semaine de chaque cours est gratuite. Le reste dépend de l'aide que tu veux.",
+    "indicative": "Tarifs indicatifs. Les inscriptions ne sont pas encore ouvertes et le prix final te sera confirmé avant tout paiement.",
+    "month": "par mois",
+    "quarter": "pour 3 mois",
+    "freeName": "Première semaine",
+    "freeDescription": "Les leçons et exercices de la première semaine de chaque cours."
+  },
+  "About": {
+    "title": "À propos",
+    "description": "Pourquoi cette plateforme existe.",
+    "paragraphs": [
+      "Beaucoup d'étudiants apprennent Python avec des tutoriels dans une langue qui n'est pas la leur, puis restent seuls dès qu'une erreur apparaît.",
+      "Cette plateforme réunit trois choses : des explications en darija et en français, des exercices courts et une personne à qui demander de l'aide.",
+      "Elle est construite par une seule personne, un tuteur en Python et en data, et elle avance étape par étape. Tu peux suivre sa progression et dire ce qui te manque."
+    ],
+    "honestyTitle": "Ce qu'on ne fait pas",
+    "honestyBody": "On ne fait pas tes devoirs ou tes projets notés à ta place. On t'aide à les comprendre et à les construire toi-même."
+  },
+  "Faq": {
+    "title": "Questions fréquentes",
+    "description": "Les réponses courtes aux questions qu'on se pose avant de commencer.",
+    "items": [
+      {
+        "q": "Est-ce que je dois déjà savoir programmer ?",
+        "a": "Non. Le cours « Les bases de Python » commence à zéro."
+      },
+      {
+        "q": "Dans quelle langue sont les cours ?",
+        "a": "Les explications orales sont en darija. Les textes sont en français et en anglais, et les mots du code restent en anglais, comme à l'université et au travail."
+      },
+      {
+        "q": "Est-ce que je peux apprendre avec mon téléphone ?",
+        "a": "Le site est conçu pour le téléphone. Pour les projets plus longs, un ordinateur reste plus confortable."
+      },
+      {
+        "q": "Quand commence le premier groupe ?",
+        "a": "La date n'est pas encore fixée. Écris-nous sur WhatsApp et on te préviendra."
+      },
+      {
+        "q": "Comment se passe le paiement ?",
+        "a": "Les inscriptions payantes ne sont pas encore ouvertes. Les moyens de paiement seront affichés ici avant l'ouverture."
+      },
+      {
+        "q": "Pouvez-vous faire mon projet universitaire ?",
+        "a": "Non. On peut t'accompagner pendant que tu le construis, relire ton code et t'expliquer ce qui bloque."
+      }
+    ]
+  },
+  "Contact": {
+    "title": "Contact",
+    "description": "Le plus simple est de nous écrire sur WhatsApp.",
+    "body": "Décris ton niveau, ce que tu étudies et ce qui te bloque. Si tu as une erreur, copie le message complet.",
+    "phone": "Numéro",
+    "unavailable": "Le contact WhatsApp sera bientôt disponible."
+  },
+  "Legal": {
+    "draft": "Version provisoire, à valider avant l'ouverture des inscriptions.",
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "sections": [
+        {
+          "title": "Le service",
+          "body": "La plateforme propose des cours, des exercices et un accompagnement en Python, data et machine learning."
+        },
+        {
+          "title": "Qui peut l'utiliser",
+          "body": "Le service s'adresse aux personnes de 18 ans et plus."
+        },
+        {
+          "title": "Utilisation des contenus",
+          "body": "Les contenus sont réservés à ton apprentissage personnel. Tu ne peux pas les revendre ni les republier."
+        },
+        {
+          "title": "Intégrité universitaire",
+          "body": "Nous ne réalisons pas de travaux notés à la place des étudiants. L'accompagnement sert à comprendre et à construire soi-même."
+        },
+        {
+          "title": "Enregistrement des séances",
+          "body": "Une séance en direct n'est enregistrée qu'avec l'accord des participants, demandé avant l'inscription et rappelé au début de la séance."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "sections": [
+        {
+          "title": "Aujourd'hui",
+          "body": "Le site ne propose pas encore de compte ni de formulaire et n'utilise pas d'outil de mesure d'audience."
+        },
+        {
+          "title": "WhatsApp",
+          "body": "Si tu nous écris sur WhatsApp, nous voyons ton numéro, ton nom de profil et tes messages. Nous les utilisons uniquement pour te répondre."
+        },
+        {
+          "title": "Hébergement",
+          "body": "Le site est hébergé par Vercel et ses données par Supabase. Comme tout hébergeur, ils peuvent traiter des données techniques telles que l'adresse IP."
+        },
+        {
+          "title": "Tes droits",
+          "body": "Tu peux demander à consulter, corriger ou supprimer tes données en nous contactant."
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Politique de remboursement",
+      "sections": [
+        {
+          "title": "Après la première séance",
+          "body": "Si la première séance d'un cours ne te convient pas, tu pourras demander un remboursement. Le délai exact sera indiqué ici avant l'ouverture des inscriptions."
+        },
+        {
+          "title": "Comment demander",
+          "body": "Contacte-nous avec la référence de ta commande."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Politique relative aux cookies",
+      "sections": [
+        {
+          "title": "Cookie nécessaire",
+          "body": "Un cookie retient la langue que tu as choisie. Il ne sert pas à te suivre."
+        },
+        {
+          "title": "Mesure d'audience",
+          "body": "Aucun cookie de mesure d'audience ou de publicité n'est utilisé pour le moment. Si cela change, ton accord te sera demandé avant."
+        }
+      ]
+    }
+  },
+  "NotFound": {
+    "title": "Cette page n'existe pas",
+    "description": "Le lien est peut-être ancien ou mal copié."
   }
 }
