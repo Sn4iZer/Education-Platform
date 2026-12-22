@@ -42,6 +42,10 @@ pnpm test:e2e
 3. `pnpm db:types` to update the TypeScript types.
 4. Add access tests in `tests/rls` and run `pnpm test:rls`.
 
+## Exercises
+
+Exercises are YAML files in `content/courses/<course>/exercises/`. `pnpm verify:exercises` runs every solution against its tests in real Python. Paid exercises live in a private repo, expected at `../Education-Platform-Content` (or `PRIVATE_CONTENT_DIR`); everything here works without it.
+
 ## Content
 
 Course outlines and starting prices live in `content/`. After editing them, run `pnpm db:content` to import them into the local database. The import updates courses but never changes a product that already exists.

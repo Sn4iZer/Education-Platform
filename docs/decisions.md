@@ -53,3 +53,15 @@ Decisions made while building. Where they differ from the private build brief, t
 | Untranslated Arabic pages use the French page as canonical                         | Avoids duplicate French content under `/ar` in search results |
 | Course structured data has no price or dates                                       | Enrolment is not open, so there is nothing true to state yet  |
 | Accounts are deleted by hand on request                                            | A self-service button comes with account settings             |
+
+## Phase 2a (2026-12-22)
+
+| Decision                                                         | Why                                                                                 |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Python loads from the jsDelivr CDN at a pinned version           | Free, cached for a year, and saves Vercel bandwidth                                 |
+| Python downloads on the first click, not on page load            | About 6 MB matters on mobile data                                                   |
+| Exercises are YAML, not JSON                                     | Code and multi-line text are readable                                               |
+| The website and `verify:exercises` share one Python test harness | An exercise that passes in CI behaves the same for learners                         |
+| Exercises without input may have a single test                   | There is only one possible output; those that read input need three, one hidden     |
+| Free exercises, with solutions, are in this public repo          | They are free anyway, and CI can verify them. The site itself never sends solutions |
+| Drafts and solved exercises are kept in the browser              | Works without an account; saving to the account is the next step                    |
