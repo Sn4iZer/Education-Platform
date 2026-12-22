@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { TrackView } from "@/components/analytics";
 import { PageHeader } from "@/components/page-header";
+import { WaitlistForm } from "@/components/public-form";
 import { WhatsappLink } from "@/components/whatsapp-link";
 import { getCourse, getCourses } from "@/lib/catalog";
 import { localize, localizeList } from "@/lib/localize";
@@ -54,6 +56,7 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <>
+      <TrackView event="view_course" course={course.slug} />
       <PageHeader
         title={localize(course.title, locale)}
         description={localize(course.summary, locale)}
@@ -120,7 +123,8 @@ export default async function CoursePage({ params }: Props) {
           <section className="rounded-xl bg-secondary p-5 text-secondary-foreground">
             <h2 className="text-xl font-semibold">{t("joinTitle")}</h2>
             <p className="mt-2 mb-5 leading-relaxed">{t("joinBody")}</p>
-            <WhatsappLink variant="default" />
+            <WaitlistForm course={course.slug} />
+            <WhatsappLink className="mt-5" />
           </section>
         </div>
       </div>

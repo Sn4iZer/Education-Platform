@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { ConsentSettingsButton } from "@/components/analytics";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/config";
 
@@ -33,6 +34,9 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <ConsentSettingsButton />
+            </li>
           </ul>
         </nav>
       </div>

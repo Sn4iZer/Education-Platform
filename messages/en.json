@@ -87,7 +87,7 @@
     "minutes": "{count} min",
     "details": "See the syllabus",
     "joinTitle": "Want to join the first group?",
-    "joinBody": "Dates are not set yet. Write to us to say you are interested and ask your questions."
+    "joinBody": "Dates are not set yet. Leave your email and we will let you know."
   },
   "Practice": {
     "title": "Python exercises",
@@ -138,7 +138,7 @@
       },
       {
         "q": "When does the first group start?",
-        "a": "The date is not set yet. Write to us on WhatsApp and we will let you know."
+        "a": "The date is not set yet. Join the waitlist on the course page and we will let you know."
       },
       {
         "q": "How do payments work?",
@@ -152,10 +152,10 @@
   },
   "Contact": {
     "title": "Contact",
-    "description": "The easiest way to reach us is WhatsApp.",
+    "description": "Write to us here or on WhatsApp.",
     "body": "Tell us your level, what you study and where you are stuck. If you have an error, copy the full message.",
     "phone": "Number",
-    "unavailable": "WhatsApp contact will be available soon."
+    "whatsappTitle": "Prefer WhatsApp?"
   },
   "Legal": {
     "draft": "Draft version, to be reviewed before enrolment opens.",
@@ -188,8 +188,20 @@
       "title": "Privacy policy",
       "sections": [
         {
-          "title": "Today",
-          "body": "The site does not offer accounts or forms yet, and uses no analytics tool."
+          "title": "Forms",
+          "body": "The waitlist stores your email address, your language and, if you give it, your phone number. The contact form also stores your name and message. We use them to answer you and to contact you about the course you chose."
+        },
+        {
+          "title": "Where you came from",
+          "body": "With a form, we also receive the page you arrived on, the previous site and the labels in the link, such as “tiktok”. This helps us learn which videos are useful."
+        },
+        {
+          "title": "Abuse protection",
+          "body": "To limit automated submissions, we keep a keyed fingerprint of your IP address for about a day, not the address itself."
+        },
+        {
+          "title": "Analytics",
+          "body": "If you accept, PostHog measures page views and a few actions, such as a click on WhatsApp. We do not send it your name, email address or messages."
         },
         {
           "title": "WhatsApp",
@@ -222,12 +234,16 @@
       "title": "Cookie policy",
       "sections": [
         {
-          "title": "Necessary cookie",
-          "body": "One cookie remembers the language you chose. It is not used to track you."
+          "title": "What is necessary",
+          "body": "One cookie remembers the language you chose, and your browser keeps your answer about analytics. Neither is used to track you."
         },
         {
-          "title": "Analytics",
-          "body": "No analytics or advertising cookies are used at the moment. If that changes, we will ask for your consent first."
+          "title": "With your consent",
+          "body": "If you accept analytics, PostHog and the site keep an anonymous identifier and how you arrived here in your browser. If you decline, nothing is stored for this."
+        },
+        {
+          "title": "Changing your mind",
+          "body": "You can change your answer at any time with “Analytics choice” at the bottom of each page."
         }
       ]
     }
@@ -235,5 +251,41 @@
   "NotFound": {
     "title": "This page does not exist",
     "description": "The link may be old or copied incorrectly."
+  },
+  "Consent": {
+    "title": "Analytics",
+    "description": "May we measure which pages are useful? Nothing is sent without your consent.",
+    "details": "Learn more",
+    "accept": "Accept",
+    "decline": "Decline",
+    "settings": "Analytics choice"
+  },
+  "Forms": {
+    "fields": {
+      "name": "Name",
+      "email": "Email address",
+      "phone": "Phone (optional)",
+      "message": "Message"
+    },
+    "sending": "Sending...",
+    "privacyLink": "Privacy policy",
+    "waitlist": {
+      "submit": "Join the waitlist",
+      "success": "You are on the list. We will write to you when dates are set.",
+      "privacy": "We only use your details to contact you about this course."
+    },
+    "contact": {
+      "submit": "Send message",
+      "success": "Message received. We will reply by email.",
+      "privacy": "We only use this information to answer you."
+    },
+    "errors": {
+      "name": "Enter your name (at least 2 characters).",
+      "email": "Check the address, for example name@example.com.",
+      "phone": "Check the number, for example 06 12 34 56 78.",
+      "message": "Write a message of at least 10 characters.",
+      "rateLimited": "Too many attempts in a row. Try again in 10 minutes.",
+      "unavailable": "Sending failed. Try again, or write to us on WhatsApp."
+    }
   }
 }

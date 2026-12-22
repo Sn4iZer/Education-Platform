@@ -20,6 +20,7 @@ export async function WhatsappLink({
   return (
     <a
       href={whatsappUrl(number, t("whatsappMessage"))}
+      data-whatsapp
       target="_blank"
       rel="noopener noreferrer"
       className={buttonClass({ variant, className })}

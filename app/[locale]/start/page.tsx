@@ -25,7 +25,7 @@ export default async function StartPage() {
         </Link>
         <LanguageSwitcher />
       </div>
-      <div className="flex flex-1 flex-col justify-center gap-3 py-10">
+      <div className="flex flex-1 flex-col gap-3 py-8 sm:justify-center">
         <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="mb-4 text-lg leading-relaxed text-muted-foreground">
           {t("description")}
