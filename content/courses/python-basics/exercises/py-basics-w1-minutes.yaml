@@ -1,0 +1,51 @@
+slug: py-basics-w1-minutes
+lesson: py-basics-w1-variables
+position: 3
+title:
+  fr: Minutes en heures
+  en: Minutes to hours
+difficulty: 2
+tags:
+  - arithmetic
+kind: function
+statement:
+  fr: |-
+    Un film dure `135` minutes. Calcule combien cela fait d'heures entières (`hours`) et de minutes restantes (`minutes`).
+
+    Utilise `//` (division entière) et `%` (reste de la division).
+  en: |-
+    A film lasts `135` minutes. Work out how many full hours (`hours`) and remaining minutes (`minutes`) that is.
+
+    Use `//` (whole division) and `%` (remainder).
+starter_code: |
+  total = 135
+
+  hours = 0
+  minutes = 0
+
+  print(hours, minutes)
+hints:
+  - fr: "Il y a 60 minutes dans une heure : `total // 60`."
+    en: "There are 60 minutes in an hour: `total // 60`."
+  - fr: "`total % 60` donne ce qui reste après les heures entières."
+    en: "`total % 60` gives what is left after the full hours."
+tests:
+  - kind: visible
+    label: hours
+    code: assert hours == 2
+  - kind: visible
+    label: minutes
+    code: assert minutes == 15
+  - kind: hidden
+    label: hours * 60 + minutes
+    code: assert hours * 60 + minutes == total
+solution: |
+  total = 135
+
+  hours = total // 60
+  minutes = total % 60
+
+  print(hours, minutes)
+explanation:
+  fr: "`135 // 60` vaut `2` et `135 % 60` vaut `15`. Avec `/`, tu aurais obtenu `2.25`."
+  en: "`135 // 60` is `2` and `135 % 60` is `15`. With `/`, you would have got `2.25`."

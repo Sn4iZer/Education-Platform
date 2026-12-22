@@ -1,42 +1,21 @@
 import { z } from "zod";
 
-const localized = z.object({
-  fr: z.string().min(1),
-  en: z.string().min(1),
-  ar: z.string().min(1).optional(),
-});
-
-const localizedList = z.object({
-  fr: z.array(z.string().min(1)),
-  en: z.array(z.string().min(1)),
-  ar: z.array(z.string().min(1)).optional(),
+const text = z.string().min(1);
+const localized = z.strictObject({ fr: text, en: text, ar: text.optional() });
+const localizedList = z.strictObject({
+  fr: z.array(text),
+  en: z.array(text),
+  ar: z.array(text).optional(),
 });
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 
-const exercise = z.strictObject({
+const lesson = z.strictObject({
   slug,
   title: localized,
-  difficulty: z.int().min(1).max(5),
-  is_free: z.boolean().optional(),
-  tags: z.array(z.string()).default([]),
+  is_free: z.boolean().default(false),
+  minutes: z.int().positive().nullable().default(null),
 });
-
-const lesson = z
-  .strictObject({
-    slug,
-    title: localized,
-    is_free: z.boolean().default(false),
-    minutes: z.int().positive().nullable().default(null),
-    exercises: z.array(exercise).default([]),
-  })
-  .transform((value) => ({
-    ...value,
-    exercises: value.exercises.map((item) => ({
-      ...item,
-      is_free: item.is_free ?? value.is_free,
-    })),
-  }));
 
 export const courseSchema = z.strictObject({
   slug,
@@ -53,6 +32,60 @@ export const courseSchema = z.strictObject({
     z.strictObject({ slug, title: localized, lessons: z.array(lesson) }),
   ),
 });
+
+const testBase = { kind: z.enum(["visible", "hidden"]), label: text };
+
+const exerciseBase = {
+  slug,
+  lesson: slug,
+  position: z.int().positive(),
+  title: localized,
+  difficulty: z.int().min(1).max(5),
+  tags: z.array(text).default([]),
+  statement: localized,
+  starter_code: z.string(),
+  stdin: z.string().optional(),
+  hints: z.array(localized).min(1),
+  solution: text,
+  explanation: localized,
+};
+
+/**
+ * "function" exercises check values with assertions after the program has run.
+ * "script" exercises run the program once per test and compare what it prints.
+ */
+export const exerciseSchema = z
+  .discriminatedUnion("kind", [
+    z.strictObject({
+      ...exerciseBase,
+      kind: z.literal("function"),
+      tests: z.array(z.strictObject({ ...testBase, code: text })).min(3),
+    }),
+    z.strictObject({
+      ...exerciseBase,
+      kind: z.literal("script"),
+      tests: z
+        .array(
+          z.strictObject({
+            ...testBase,
+            stdin: z.string().optional(),
+            expected_stdout: z.string(),
+          }),
+        )
+        .min(1),
+    }),
+  ])
+  .refine(({ tests }) => tests.some(({ kind }) => kind === "visible"), {
+    message: "needs a visible test",
+  })
+  .refine(
+    ({ stdin, tests }) =>
+      stdin === undefined ||
+      (tests.length >= 3 && tests.some(({ kind }) => kind === "hidden")),
+    { message: "exercises that read input need 3 tests, one of them hidden" },
+  );
+
+export type Exercise = z.infer<typeof exerciseSchema>;
 
 export const productsSchema = z.array(
   z.strictObject({

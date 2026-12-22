@@ -1,0 +1,55 @@
+slug: py-basics-w1-greeting
+lesson: py-basics-w1-input-output
+position: 1
+title:
+  fr: Salutation personnalisée
+  en: Personal greeting
+difficulty: 1
+tags:
+  - input
+  - f-strings
+kind: script
+statement:
+  fr: |-
+    Demande un prénom avec `input()`, puis salue la personne. Si elle écrit `Amina`, affiche :
+
+    ```
+    Salam Amina!
+    ```
+
+    Utilise une f-string : `f"... {name} ..."`.
+  en: |-
+    Ask for a first name with `input()`, then greet the person. If they type `Amina`, print:
+
+    ```
+    Salam Amina!
+    ```
+
+    Use an f-string: `f"... {name} ..."`.
+starter_code: |
+  name = input("Name: ")
+stdin: Amina
+hints:
+  - fr: Le `f` devant les guillemets permet de mettre une variable entre accolades.
+    en: The `f` before the quotes lets you put a variable between braces.
+  - fr: Vérifie l'espace après `Salam` et le `!` à la fin.
+    en: Check the space after `Salam` and the `!` at the end.
+tests:
+  - kind: visible
+    label: Amina
+    stdin: Amina
+    expected_stdout: Salam Amina!
+  - kind: visible
+    label: Youssef
+    stdin: Youssef
+    expected_stdout: Salam Youssef!
+  - kind: hidden
+    label: Nom complet / Full name
+    stdin: Sara Alaoui
+    expected_stdout: Salam Sara Alaoui!
+solution: |
+  name = input("Name: ")
+  print(f"Salam {name}!")
+explanation:
+  fr: "`input()` renvoie ce que la personne a tapé. La f-string remplace `{name}` par cette valeur."
+  en: "`input()` returns what the person typed. The f-string replaces `{name}` with that value."

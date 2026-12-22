@@ -1,0 +1,48 @@
+slug: py-basics-w1-average
+lesson: py-basics-w1-variables
+position: 4
+title:
+  fr: Moyenne de trois notes
+  en: Average of three grades
+difficulty: 2
+tags:
+  - variables
+  - arithmetic
+kind: function
+statement:
+  fr: Voici trois notes sur 20. Calcule leur moyenne dans `average`, arrondie à 2 chiffres après la virgule avec `round(..., 2)`.
+  en: Here are three grades out of 20. Store their average in `average`, rounded to 2 decimal places with `round(..., 2)`.
+starter_code: |
+  math_grade = 12.5
+  physics_grade = 14
+  python_grade = 9
+
+  average = 0
+
+  print(average)
+hints:
+  - fr: Additionne les trois notes entre parenthèses, puis divise par 3.
+    en: Add the three grades inside parentheses, then divide by 3.
+  - fr: "`round(10.4567, 2)` donne `10.46`."
+    en: "`round(10.4567, 2)` gives `10.46`."
+tests:
+  - kind: visible
+    label: average
+    code: assert average == 11.83
+  - kind: visible
+    label: type(average)
+    code: assert type(average).__name__ == 'float'
+  - kind: hidden
+    label: average < 12
+    code: assert average < 12 and average > 11
+solution: |
+  math_grade = 12.5
+  physics_grade = 14
+  python_grade = 9
+
+  average = round((math_grade + physics_grade + python_grade) / 3, 2)
+
+  print(average)
+explanation:
+  fr: "Les parenthèses comptent : sans elles, seule la dernière note serait divisée par 3."
+  en: "The parentheses matter: without them, only the last grade would be divided by 3."

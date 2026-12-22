@@ -1,0 +1,43 @@
+slug: py-basics-w1-hello
+lesson: py-basics-w1-first-program
+position: 1
+title:
+  fr: Dis bonjour
+  en: Say hello
+difficulty: 1
+tags:
+  - print
+kind: script
+statement:
+  fr: |-
+    Affiche exactement ce texte :
+
+    ```
+    Salam, Python!
+    ```
+
+    En Python, `print(...)` affiche ce qu'on met entre les parenthèses. Un texte s'écrit entre guillemets.
+  en: |-
+    Print exactly this text:
+
+    ```
+    Salam, Python!
+    ```
+
+    In Python, `print(...)` shows whatever you put between the parentheses. Text goes inside quotes.
+starter_code: |
+  # Écris ton code ici / Write your code here
+hints:
+  - fr: Commence par `print(` et termine par `)`.
+    en: Start with `print(` and end with `)`.
+  - fr: 'Le texte doit être entre guillemets : `print("...")`.'
+    en: 'The text needs quotes: `print("...")`.'
+tests:
+  - kind: visible
+    label: Salam, Python!
+    expected_stdout: Salam, Python!
+solution: |
+  print("Salam, Python!")
+explanation:
+  fr: "`print` affiche le texte. Les guillemets indiquent où il commence et où il finit, mais ils ne sont pas affichés."
+  en: "`print` shows the text. The quotes mark where it starts and ends, but they are not shown."

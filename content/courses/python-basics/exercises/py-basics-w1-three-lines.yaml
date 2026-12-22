@@ -1,0 +1,48 @@
+slug: py-basics-w1-three-lines
+lesson: py-basics-w1-first-program
+position: 2
+title:
+  fr: Trois lignes à afficher
+  en: Print three lines
+difficulty: 1
+tags:
+  - print
+kind: script
+statement:
+  fr: |-
+    Affiche ces trois lignes, dans cet ordre :
+
+    ```
+    Python
+    Data
+    ML
+    ```
+  en: |-
+    Print these three lines, in this order:
+
+    ```
+    Python
+    Data
+    ML
+    ```
+starter_code: |
+  print("Python")
+hints:
+  - fr: Chaque `print` affiche son texte puis passe à la ligne.
+    en: Each `print` shows its text, then moves to a new line.
+  - fr: Il te faut deux `print` de plus.
+    en: You need two more `print` calls.
+tests:
+  - kind: visible
+    label: 3 lignes / 3 lines
+    expected_stdout: |-
+      Python
+      Data
+      ML
+solution: |
+  print("Python")
+  print("Data")
+  print("ML")
+explanation:
+  fr: Python exécute les instructions de haut en bas, une par une.
+  en: Python runs instructions from top to bottom, one at a time.

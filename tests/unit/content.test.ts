@@ -1,60 +1,52 @@
-import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parse } from "yaml";
-import { courseSchema, productsSchema } from "@/lib/content-schema";
 import { localize, localizeList } from "@/lib/localize";
 import { whatsappUrl } from "@/lib/whatsapp";
-
-const readYaml = (path: string): unknown => parse(readFileSync(path, "utf8"));
+import {
+  PUBLIC_CONTENT,
+  readCourses,
+  readExercises,
+  readProducts,
+} from "@/scripts/content";
 
 describe("content files", () => {
-  const courses = readdirSync("content/courses").map((directory) => ({
-    directory,
-    course: courseSchema.parse(
-      readYaml(`content/courses/${directory}/course.yaml`),
-    ),
-  }));
-  const lessons = courses.flatMap(({ course }) =>
-    course.modules.flatMap((item) => item.lessons),
-  );
-
-  it("course folders match their slug", () => {
-    for (const { directory, course } of courses) {
-      expect(course.slug).toBe(directory);
-    }
-  });
+  const courses = readCourses();
+  const exercises = readExercises(PUBLIC_CONTENT);
 
   it("lesson and exercise slugs are unique", () => {
-    const lessonSlugs = lessons.map(({ slug }) => slug);
-    const exerciseSlugs = lessons.flatMap(({ exercises }) =>
-      exercises.map(({ slug }) => slug),
+    const lessonSlugs = courses.flatMap(({ modules }) =>
+      modules.flatMap(({ lessons }) => lessons.map(({ slug }) => slug)),
     );
+    const exerciseSlugs = exercises.map(({ slug }) => slug);
     expect(new Set(lessonSlugs).size).toBe(lessonSlugs.length);
     expect(new Set(exerciseSlugs).size).toBe(exerciseSlugs.length);
   });
 
   it("only the first module of each course is free", () => {
-    for (const { course } of courses) {
-      const [first, ...others] = course.modules;
+    for (const { modules } of courses) {
+      const [first, ...others] = modules;
       expect(first.lessons.every((lesson) => lesson.is_free)).toBe(true);
       expect(
-        others.flatMap((item) => item.lessons).some((lesson) => lesson.is_free),
+        others.flatMap(({ lessons }) => lessons).some(({ is_free }) => is_free),
       ).toBe(false);
     }
   });
 
-  it("exercises are free when their lesson is, unless stated otherwise", () => {
-    for (const lesson of lessons) {
-      for (const exercise of lesson.exercises) {
-        expect(exercise.is_free).toBe(lesson.is_free);
-      }
+  it("this public repo contains no paid exercise", () => {
+    const freeLessons = new Set(
+      courses.flatMap(({ modules }) =>
+        modules.flatMap(({ lessons }) =>
+          lessons.filter(({ is_free }) => is_free).map(({ slug }) => slug),
+        ),
+      ),
+    );
+    expect(exercises.length).toBeGreaterThan(0);
+    for (const { slug, lesson } of exercises) {
+      expect(freeLessons.has(lesson), slug).toBe(true);
     }
   });
 
   it("products are valid", () => {
-    expect(() =>
-      productsSchema.parse(readYaml("content/products.yaml")),
-    ).not.toThrow();
+    expect(readProducts().length).toBeGreaterThan(0);
   });
 });
 

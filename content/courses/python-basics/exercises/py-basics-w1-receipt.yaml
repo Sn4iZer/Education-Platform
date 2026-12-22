@@ -1,0 +1,74 @@
+slug: py-basics-w1-receipt
+lesson: py-basics-w1-input-output
+position: 2
+title:
+  fr: Ticket de caisse en dirhams
+  en: Receipt in dirhams
+difficulty: 3
+tags:
+  - input
+  - f-strings
+  - arithmetic
+kind: script
+statement:
+  fr: |-
+    Lis trois informations, une par ligne : le nom d'un produit, son prix en dirhams et la quantité. Affiche ensuite le ticket. Pour `stylo`, `2.5` et `3` :
+
+    ```
+    stylo x 3 = 7.50 DH
+    ```
+
+    `{total:.2f}` affiche un nombre avec 2 chiffres après la virgule.
+  en: |-
+    Read three values, one per line: a product name, its price in dirhams and the quantity. Then print the receipt. For `stylo`, `2.5` and `3`:
+
+    ```
+    stylo x 3 = 7.50 DH
+    ```
+
+    `{total:.2f}` shows a number with 2 decimal places.
+starter_code: |
+  product = input()
+  price = input()
+  quantity = input()
+stdin: |-
+  stylo
+  2.5
+  3
+hints:
+  - fr: "`input()` renvoie toujours du texte. Convertis le prix avec `float(...)` et la quantité avec `int(...)`."
+    en: "`input()` always returns text. Convert the price with `float(...)` and the quantity with `int(...)`."
+  - fr: Calcule `total = price * quantity`, puis affiche `f"{product} x {quantity} = {total:.2f} DH"`.
+    en: Compute `total = price * quantity`, then print `f"{product} x {quantity} = {total:.2f} DH"`.
+tests:
+  - kind: visible
+    label: stylo
+    stdin: |-
+      stylo
+      2.5
+      3
+    expected_stdout: stylo x 3 = 7.50 DH
+  - kind: visible
+    label: cahier
+    stdin: |-
+      cahier
+      12
+      2
+    expected_stdout: cahier x 2 = 24.00 DH
+  - kind: hidden
+    label: gomme
+    stdin: |-
+      gomme
+      3.75
+      10
+    expected_stdout: gomme x 10 = 37.50 DH
+solution: |
+  product = input()
+  price = float(input())
+  quantity = int(input())
+
+  total = price * quantity
+  print(f"{product} x {quantity} = {total:.2f} DH")
+explanation:
+  fr: On convertit le texte en nombres avant de calculer, et `:.2f` garde toujours 2 chiffres après la virgule.
+  en: We convert text to numbers before calculating, and `:.2f` always keeps 2 decimal places.
