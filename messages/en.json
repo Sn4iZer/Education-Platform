@@ -1,6 +1,7 @@
 {
   "Metadata": {
-    "description": "Learn Python, data and machine learning with clear explanations made for students in Morocco."
+    "description": "Learn Python, data and machine learning with clear explanations made for students in Morocco.",
+    "title": "Learn Python in Darija, French and English"
   },
   "LanguageSwitcher": {
     "label": "Choose a language",
@@ -14,7 +15,8 @@
     "courses": "Courses",
     "practice": "Exercises",
     "pricing": "Pricing",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "login": "Log in"
   },
   "Footer": {
     "label": "Site links",
@@ -192,6 +194,10 @@
           "body": "The waitlist stores your email address, your language and, if you give it, your phone number. The contact form also stores your name and message. We use them to answer you and to contact you about the course you chose."
         },
         {
+          "title": "Your account",
+          "body": "If you log in with Google, we receive your name, email address and the address of your profile picture. We never receive your password. To delete your account, contact us."
+        },
+        {
           "title": "Where you came from",
           "body": "With a form, we also receive the page you arrived on, the previous site and the labels in the link, such as “tiktok”. This helps us learn which videos are useful."
         },
@@ -235,7 +241,7 @@
       "sections": [
         {
           "title": "What is necessary",
-          "body": "One cookie remembers the language you chose, and your browser keeps your answer about analytics. Neither is used to track you."
+          "body": "One cookie remembers the language you chose, and your browser keeps your answer about analytics. If you log in, cookies keep your session open. None of this is used to track you."
         },
         {
           "title": "With your consent",
@@ -287,5 +293,25 @@
       "rateLimited": "Too many attempts in a row. Try again in 10 minutes.",
       "unavailable": "Sending failed. Try again, or write to us on WhatsApp."
     }
+  },
+  "Login": {
+    "title": "Log in",
+    "description": "An account lets you find your courses and, soon, your progress.",
+    "google": "Continue with Google",
+    "agreement": "By continuing, you confirm that you are 18 or older and accept the <terms>terms of use</terms>. See also the <privacy>privacy policy</privacy>.",
+    "error": "Sign-in did not work. Try again."
+  },
+  "Dashboard": {
+    "title": "My space",
+    "loading": "Loading...",
+    "greeting": "Hello {name}",
+    "access": "My access",
+    "freeAccess": "First week of every course",
+    "allCourses": "All courses",
+    "otherAccess": "Other access",
+    "until": "Until {date}",
+    "unlimited": "No time limit",
+    "courses": "Courses",
+    "signOut": "Sign out"
   }
 }

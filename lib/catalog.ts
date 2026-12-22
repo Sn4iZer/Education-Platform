@@ -7,7 +7,9 @@ export async function getCourses() {
   cacheLife("hours");
   const { data } = await createPublicClient()
     .from("courses")
-    .select("slug, title, summary, level, duration_weeks, sessions_per_week")
+    .select(
+      "id, slug, title, summary, level, duration_weeks, sessions_per_week",
+    )
     .order("position")
     .throwOnError();
   return data;

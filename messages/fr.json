@@ -1,6 +1,7 @@
 {
   "Metadata": {
-    "description": "Apprends Python, la data et le machine learning avec des explications claires, pensées pour les étudiants au Maroc."
+    "description": "Apprends Python, la data et le machine learning avec des explications claires, pensées pour les étudiants au Maroc.",
+    "title": "Apprendre Python en darija et en français"
   },
   "LanguageSwitcher": {
     "label": "Choisir la langue",
@@ -14,7 +15,8 @@
     "courses": "Cours",
     "practice": "Exercices",
     "pricing": "Tarifs",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "login": "Connexion"
   },
   "Footer": {
     "label": "Liens du site",
@@ -192,6 +194,10 @@
           "body": "La liste d'attente enregistre ton adresse e-mail, ta langue et, si tu le donnes, ton numéro. Le formulaire de contact enregistre aussi ton nom et ton message. On s'en sert pour te répondre et te parler du cours choisi."
         },
         {
+          "title": "Ton compte",
+          "body": "Si tu te connectes avec Google, on reçoit ton nom, ton adresse e-mail et l'adresse de ta photo de profil. On ne reçoit jamais ton mot de passe. Pour supprimer ton compte, contacte-nous."
+        },
+        {
           "title": "D'où tu viens",
           "body": "Avec un formulaire, on reçoit aussi la page par laquelle tu es arrivé, le site précédent et les étiquettes du lien, par exemple « tiktok ». Cela nous aide à savoir quelles vidéos sont utiles."
         },
@@ -235,7 +241,7 @@
       "sections": [
         {
           "title": "Ce qui est nécessaire",
-          "body": "Un cookie retient la langue que tu as choisie, et ton navigateur garde ta réponse sur la mesure d'audience. Rien de cela ne sert à te suivre."
+          "body": "Un cookie retient la langue que tu as choisie, et ton navigateur garde ta réponse sur la mesure d'audience. Si tu te connectes, des cookies gardent ta session ouverte. Rien de cela ne sert à te suivre."
         },
         {
           "title": "Avec ton accord",
@@ -287,5 +293,25 @@
       "rateLimited": "Trop d'envois d'affilée. Réessaie dans 10 minutes.",
       "unavailable": "L'envoi n'a pas fonctionné. Réessaie, ou écris-nous sur WhatsApp."
     }
+  },
+  "Login": {
+    "title": "Connexion",
+    "description": "Un compte te permet de retrouver tes cours et, bientôt, ta progression.",
+    "google": "Continuer avec Google",
+    "agreement": "En continuant, tu confirmes avoir 18 ans ou plus et tu acceptes les <terms>conditions d'utilisation</terms>. Voir aussi la <privacy>politique de confidentialité</privacy>.",
+    "error": "La connexion n'a pas fonctionné. Réessaie."
+  },
+  "Dashboard": {
+    "title": "Mon espace",
+    "loading": "Chargement...",
+    "greeting": "Bonjour {name}",
+    "access": "Mes accès",
+    "freeAccess": "Première semaine de chaque cours",
+    "allCourses": "Tous les cours",
+    "otherAccess": "Autre accès",
+    "until": "Jusqu'au {date}",
+    "unlimited": "Sans limite de durée",
+    "courses": "Les cours",
+    "signOut": "Se déconnecter"
   }
 }

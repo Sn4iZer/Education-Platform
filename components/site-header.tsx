@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/config";
 import { LanguageSwitcher } from "./language-switcher";
 
-const links = ["courses", "practice", "pricing", "faq"] as const;
+const links = ["courses", "practice", "pricing", "faq", "login"] as const;
 
 export function SiteHeader() {
   const t = useTranslations("Nav");

@@ -5,10 +5,15 @@ import { buttonClass } from "@/lib/button-class";
 import { WhatsappLink } from "@/components/whatsapp-link";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Start");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    path: "/start",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function StartPage() {

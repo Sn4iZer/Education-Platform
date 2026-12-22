@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CourseCard } from "@/components/course-card";
 import { ErrorExample } from "@/components/error-example";
@@ -7,8 +8,18 @@ import { WhatsappLink } from "@/components/whatsapp-link";
 import { Link } from "@/i18n/navigation";
 import { getCourses, getExercises } from "@/lib/catalog";
 import { toExerciseItem } from "@/lib/exercise-item";
+import { pageMetadata } from "@/lib/seo";
 
 const sectionTitle = "text-2xl font-semibold tracking-tight sm:text-3xl";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Metadata");
+  return pageMetadata({
+    path: "",
+    title: t("title"),
+    description: t("description"),
+  });
+}
 
 export default async function HomePage() {
   const [t, common, locale, courses, exercises] = await Promise.all([

@@ -4,10 +4,15 @@ import { PageHeader } from "@/components/page-header";
 import { WhatsappLink } from "@/components/whatsapp-link";
 import { getProducts } from "@/lib/catalog";
 import { localize } from "@/lib/localize";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pricing");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    path: "/pricing",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function PricingPage() {

@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/page-header";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("About");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    path: "/about",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default function AboutPage() {
