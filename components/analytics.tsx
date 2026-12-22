@@ -98,13 +98,13 @@ export function ConsentSettingsButton() {
 
 export function TrackView({
   event,
-  course,
+  subject,
 }: {
   event: AnalyticsEvent;
-  course: string;
+  subject: string;
 }) {
   useEffect(() => {
-    void track(event, { course });
-  }, [event, course]);
+    void track(event, { subject });
+  }, [event, subject]);
   return null;
 }

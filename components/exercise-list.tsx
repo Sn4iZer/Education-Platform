@@ -1,7 +1,10 @@
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { SolvedMark } from "./solved-mark";
 
 export type ExerciseItem = {
   slug: string;
+  href: string;
   title: string;
   difficulty: number;
   isFree: boolean;
@@ -14,11 +17,16 @@ export function ExerciseList({ exercises }: { exercises: ExerciseItem[] }) {
 
   return (
     <ul className="divide-y rounded-xl border bg-card">
-      {exercises.map(({ slug, title, difficulty, isFree, tags }) => (
-        <li key={slug} className="flex items-center gap-4 px-4 py-3 sm:px-5">
+      {exercises.map(({ slug, href, title, difficulty, isFree, tags }) => (
+        <li
+          key={slug}
+          className="relative flex items-center gap-4 px-4 py-3 hover:bg-secondary/60 sm:px-5"
+        >
           <div className="min-w-0 flex-1">
             <p className="font-medium">
-              <bdi>{title}</bdi>
+              <Link href={href} className="after:absolute after:inset-0">
+                <bdi>{title}</bdi>
+              </Link>
             </p>
             <p className="font-mono text-xs text-muted-foreground">
               <bdi>{tags.join(", ")}</bdi>
@@ -41,6 +49,7 @@ export function ExerciseList({ exercises }: { exercises: ExerciseItem[] }) {
                 />
               ))}
             </span>
+            <SolvedMark slug={slug} />
             <span className={isFree ? "text-primary" : "text-muted-foreground"}>
               {isFree ? common("free") : common("locked")}
             </span>

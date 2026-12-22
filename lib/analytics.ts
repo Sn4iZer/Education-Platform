@@ -7,7 +7,13 @@ import {
 import { getConsent } from "./consent";
 
 export type AnalyticsEvent =
-  "view_course" | "whatsapp_click" | "lead_submitted" | "waitlist_joined";
+  | "view_course"
+  | "view_free_exercise"
+  | "run_code"
+  | "submit_exercise"
+  | "whatsapp_click"
+  | "lead_submitted"
+  | "waitlist_joined";
 
 const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const host = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://eu.i.posthog.com";
