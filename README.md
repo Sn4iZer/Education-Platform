@@ -1,6 +1,6 @@
 # Education Platform
 
-A platform for Moroccan students to learn Python, data and machine learning. See `BUILD_BRIEF.md` for the full plan and `docs/decisions.md` for decisions made along the way.
+A platform for Moroccan students to learn Python, data and machine learning. See `docs/decisions.md` for the main technical decisions.
 
 ## Setup
 
@@ -9,6 +9,7 @@ You need Node.js 24, pnpm and Docker Desktop (running).
 ```sh
 pnpm install
 pnpm db:start
+pnpm db:content
 ```
 
 Copy `.env.example` to `.env.local`, then fill in the publishable key printed by `pnpm exec supabase status`.
@@ -37,9 +38,13 @@ pnpm test:e2e
 ## Database changes
 
 1. `pnpm exec supabase migration new <name>` and write the SQL.
-2. `pnpm db:reset` to rebuild the local database.
+2. `pnpm db:reset`, then `pnpm db:content`, to rebuild the local database.
 3. `pnpm db:types` to update the TypeScript types.
 4. Add access tests in `tests/rls` and run `pnpm test:rls`.
+
+## Content
+
+Course outlines and starting prices live in `content/`. After editing them, run `pnpm db:content` to import them into the local database. The import updates courses but never changes a product that already exists.
 
 ## Deployment
 
