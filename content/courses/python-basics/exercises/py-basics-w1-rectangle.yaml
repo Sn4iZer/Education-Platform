@@ -1,0 +1,48 @@
+slug: py-basics-w1-rectangle
+lesson: py-basics-w1-variables
+position: 2
+title:
+  fr: Aire d'un rectangle
+  en: Area of a rectangle
+difficulty: 1
+tags:
+  - variables
+  - arithmetic
+kind: function
+statement:
+  fr: Un terrain mesure `7` mètres sur `4`. Calcule sa surface dans `area` et son périmètre dans `perimeter`, à partir de `width` et `height`.
+  en: A field measures `7` metres by `4`. Store its area in `area` and its perimeter in `perimeter`, using `width` and `height`.
+starter_code: |
+  width = 7
+  height = 4
+
+  area = 0
+  perimeter = 0
+
+  print(area, perimeter)
+hints:
+  - fr: La multiplication s'écrit `*`.
+    en: Multiplication is written `*`.
+  - fr: Le périmètre est deux fois la somme des côtés. Pense aux parenthèses.
+    en: The perimeter is twice the sum of the sides. Remember the parentheses.
+tests:
+  - kind: visible
+    label: area
+    code: assert area == 28
+  - kind: visible
+    label: perimeter
+    code: assert perimeter == 22
+  - kind: hidden
+    label: width, height
+    code: assert (width, height) == (7, 4)
+solution: |
+  width = 7
+  height = 4
+
+  area = width * height
+  perimeter = 2 * (width + height)
+
+  print(area, perimeter)
+explanation:
+  fr: Sans parenthèses, `2 * width + height` ne doublerait que la largeur, car la multiplication se fait avant l'addition.
+  en: Without parentheses, `2 * width + height` would only double the width, because multiplication happens before addition.

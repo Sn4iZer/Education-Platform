@@ -1,0 +1,40 @@
+slug: py-basics-w1-fix-quotes
+lesson: py-basics-w1-first-program
+position: 3
+title:
+  fr: Répare les guillemets
+  en: Fix the quotes
+difficulty: 1
+tags:
+  - print
+  - errors
+kind: script
+statement:
+  fr: |-
+    Ce programme ne démarre pas. Exécute-le, lis le message d'erreur, puis corrige-le pour qu'il affiche :
+
+    ```
+    I am learning Python
+    ```
+  en: |-
+    This program does not start. Run it, read the error message, then fix it so that it prints:
+
+    ```
+    I am learning Python
+    ```
+starter_code: |
+  print("I am learning Python')
+hints:
+  - fr: Regarde le premier et le dernier guillemet. Sont-ils identiques ?
+    en: Look at the first and last quote. Are they the same?
+  - fr: Un texte ouvert avec `"` doit être fermé avec `"`.
+    en: Text opened with `"` must be closed with `"`.
+tests:
+  - kind: visible
+    label: I am learning Python
+    expected_stdout: I am learning Python
+solution: |
+  print("I am learning Python")
+explanation:
+  fr: Python cherche un guillemet fermant identique au guillemet ouvrant. Sans lui, il pense que le texte continue.
+  en: Python looks for a closing quote that matches the opening one. Without it, Python thinks the text continues.

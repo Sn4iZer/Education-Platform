@@ -41,8 +41,8 @@ export async function getExercises() {
     .from("exercises")
     .select(
       `slug, title, difficulty, is_free, tags, position,
-       lessons!inner (position,
-         modules!inner (position, courses!inner (position)))`,
+       lessons!inner (slug, position,
+         modules!inner (position, courses!inner (slug, position)))`,
     )
     .throwOnError();
 
@@ -58,6 +58,25 @@ export async function getExercises() {
     const index = left.findIndex((value, i) => value !== right[i]);
     return index === -1 ? 0 : left[index] - right[index];
   });
+}
+
+/** Reads as a visitor, so the content of paid exercises comes back empty. */
+export async function getExercise(slug: string) {
+  "use cache";
+  cacheLife("hours");
+  const { data } = await createPublicClient()
+    .from("exercises")
+    .select(
+      `slug, title,
+       lessons!inner (slug, title, modules!inner (courses!inner (slug))),
+       exercise_content (statement_md, starter_code, stdin_default, hints, runner_kind),
+       exercise_tests (kind, label, test_code, stdin, expected_stdout)`,
+    )
+    .eq("slug", slug)
+    .order("position", { referencedTable: "exercise_tests" })
+    .maybeSingle()
+    .throwOnError();
+  return data;
 }
 
 export async function getProducts() {

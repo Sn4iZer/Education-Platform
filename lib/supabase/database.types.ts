@@ -119,14 +119,14 @@ isOneToOne: true
                   ]
                 },"exercise_tests": {
                   Row: {
-                    "created_at": string,"exercise_id": string,"expected_stdout": string | null,"id": string,"kind": string,"label": string,"points": number,"position": number,"test_code": string | null,"updated_at": string
+                    "created_at": string,"exercise_id": string,"expected_stdout": string | null,"id": string,"kind": string,"label": string,"points": number,"position": number,"stdin": string | null,"test_code": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"exercise_id": string,"expected_stdout"?: string | null,"id"?: string,"kind": string,"label": string,"points"?: number,"position"?: number,"test_code"?: string | null,"updated_at"?: string
+                    "created_at"?: string,"exercise_id": string,"expected_stdout"?: string | null,"id"?: string,"kind": string,"label": string,"points"?: number,"position"?: number,"stdin"?: string | null,"test_code"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"exercise_id"?: string,"expected_stdout"?: string | null,"id"?: string,"kind"?: string,"label"?: string,"points"?: number,"position"?: number,"test_code"?: string | null,"updated_at"?: string
+                    "created_at"?: string,"exercise_id"?: string,"expected_stdout"?: string | null,"id"?: string,"kind"?: string,"label"?: string,"points"?: number,"position"?: number,"stdin"?: string | null,"test_code"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {

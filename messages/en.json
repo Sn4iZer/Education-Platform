@@ -41,7 +41,7 @@
   "Home": {
     "title": "Learn Python without getting stuck.",
     "description": "Explanations in Darija and French, short exercises, and someone to ask when you need help. For students in Morocco.",
-    "status": "The platform is being built. The catalog is open, and interactive exercises come next.",
+    "status": "The platform is being built. The first week of exercises is open.",
     "codeLabel": "Example Python program with an error on line 2",
     "explainTitle": "What it means",
     "explainBody": "Line 2 is missing a colon at the end. In Python, every if ends with “:”.",
@@ -53,7 +53,7 @@
       },
       {
         "title": "You write code",
-        "body": "Exercises from easy to hard, right in your browser once they open."
+        "body": "Exercises from easy to hard, right in your browser."
       },
       {
         "title": "You ask when you get stuck",
@@ -93,14 +93,15 @@
   },
   "Practice": {
     "title": "Python exercises",
-    "description": "The exercise catalog. The editor for solving them in your browser arrives in the next version.",
+    "description": "Write and run Python right in your browser, with nothing to install.",
     "difficulty": "Difficulty",
     "topic": "Topic",
     "all": "All",
     "level": "Level {level} of 5",
     "count": "{count, plural, =0 {No exercises} one {# exercise} other {# exercises}}",
     "empty": "No exercise matches these filters.",
-    "reset": "Clear filters"
+    "reset": "Clear filters",
+    "solved": "Solved"
   },
   "Pricing": {
     "title": "Pricing",
@@ -241,7 +242,7 @@
       "sections": [
         {
           "title": "What is necessary",
-          "body": "One cookie remembers the language you chose, and your browser keeps your answer about analytics. If you log in, cookies keep your session open. None of this is used to track you."
+          "body": "One cookie remembers the language you chose, and your browser keeps your answer about analytics. If you log in, cookies keep your session open. None of this is used to track you. Your code and solved exercises are also kept in your browser, so you find them again."
         },
         {
           "title": "With your consent",
@@ -313,5 +314,65 @@
     "unlimited": "No time limit",
     "courses": "Courses",
     "signOut": "Sign out"
+  },
+  "Exercise": {
+    "metaTitle": "{title}: Python exercise",
+    "metaDescription": "“{title}”: a Python exercise to solve right in your browser, with hints and automatic checking.",
+    "allExercises": "All exercises",
+    "run": "Run",
+    "check": "Check",
+    "loading": "Getting Python ready. The first time, about 6 MB is downloaded.",
+    "running": "Running...",
+    "stdin": "What the program will read with input(), one answer per line",
+    "output": "Output",
+    "noOutput": "(nothing was printed)",
+    "truncated": "The output is too long, so the rest is cut.",
+    "alreadySolved": "You have already solved this exercise.",
+    "passed": "Well done, all tests pass.",
+    "next": "Next exercise",
+    "score": "{passed} of {total} tests passed",
+    "testPassed": "Passed",
+    "testFailed": "Needs work",
+    "hiddenTest": "Hidden test",
+    "given": "Answers given to the program",
+    "expected": "Expected",
+    "actual": "Your result",
+    "line": "Line {number}.",
+    "hint": "Hint {number}.",
+    "showHint": "{left, plural, one {Show the last hint} other {Show a hint}}",
+    "lockedTitle": "This exercise is for enrolled students",
+    "lockedBody": "The first week of every course is free. The rest opens with a course or Pro access.",
+    "seePrices": "See pricing",
+    "editor": {
+      "label": "Python code editor",
+      "indent": "Indent line",
+      "outdent": "Outdent line",
+      "undo": "Undo",
+      "leaveHint": "To leave the editor with the keyboard, press Escape and then Tab.",
+      "reset": "Start over"
+    },
+    "failures": {
+      "timeout": "The program ran for 10 seconds and was stopped. It may contain a loop that never ends.",
+      "crash": "Python stopped unexpectedly. It is restarting, so you can try again.",
+      "loadError": "Python could not be downloaded. Check your connection and try again."
+    },
+    "explanations": {
+      "NameError": "Python does not know this name. Check the spelling and capital letters, and that the variable is created before it is used.",
+      "SyntaxError": "Python cannot read this line. Look for a missing or extra symbol, sometimes on the line just before.",
+      "IndentationError": "The spaces at the start of the line are wrong. Code inside a block is indented by 4 spaces.",
+      "TypeError": "This operation mixes types that do not go together, such as text and a number. `int(...)` or `str(...)` can convert the value.",
+      "IndexError": "You asked for a position that does not exist. In a list of 3 items, positions go from 0 to 2.",
+      "KeyError": "This key does not exist in the dictionary. Check its spelling.",
+      "ValueError": "The type is right but the value is not. For example, `int(\"abc\")` cannot give a number.",
+      "ZeroDivisionError": "You cannot divide by zero. Check the value of the divisor.",
+      "AttributeError": "This value does not have what is written after the dot. Check the name and the type of the variable.",
+      "ImportError": "This module cannot be found. Check its name.",
+      "EOFError": "The program used `input()` more times than there are answers. Add a line in the answers box.",
+      "RecursionError": "The function calls itself without ever stopping. It needs a case where it stops.",
+      "missingColon": "The colon is missing at the end of this line. `if`, `for`, `while` and `def` end with `:`.",
+      "unclosedText": "Text is opened but not closed. Use the same quote at the start and the end.",
+      "unclosedBracket": "A parenthesis or bracket is opened but never closed.",
+      "other": "Read the message and look at the line shown."
+    }
   }
 }

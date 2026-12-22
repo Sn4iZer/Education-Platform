@@ -4,7 +4,7 @@
 
 Darija-first platform for Moroccan students learning Python, data and ML. `BUILD_BRIEF.md` is the source of truth. It is private: it exists only on the owner's machine and must never be committed. `docs/decisions.md` records where we differ from it.
 
-**Status:** Phase 1c (Google login, dashboard, SEO), the last part of Phase 1. Next: Phase 2a (exercise engine). Build one phase at a time and stop after each with a demo checklist.
+**Status:** Phase 2a, first part (exercise engine, 10 free exercises). Next: save progress for signed-in students, then 20 paid exercises in the private repo, then Phase 2b. Build one phase at a time and stop after each with a demo checklist.
 
 ## Stack
 
@@ -39,13 +39,21 @@ Next.js 16 (App Router, Cache Components), React 19, strict TypeScript, Tailwind
 - The brand name comes from `lib/config.ts`.
 - Conventional commits, one per working step.
 
+## Exercises
+
+- One YAML file per exercise in `content/courses/<course>/exercises/`, checked by `lib/content-schema.ts`. `function` exercises use assertions, `script` exercises compare printed output.
+- After changing one, run `pnpm verify:exercises`: it runs every solution and starter code in real Python.
+- Python runs in the browser: `components/exercise-workspace.tsx` → `lib/python/runner.ts` → `public/python-worker.mjs`, which runs the code in `lib/python/harness.ts`. The worker is a plain file because Turbopack turns bundled workers into classic ones, which Pyodide rejects.
+- `PYODIDE_VERSION` and the `pyodide` dev dependency must stay equal.
+- Python downloads only when the learner presses a button (about 6 MB).
+
 ## Database and security
 
 - Change the schema only through new files in `supabase/migrations`. Never edit an applied migration.
 - Nothing is reachable by default: every table needs RLS, explicit grants and tests in `tests/rls`.
 - Client roles only read (plus their own profile fields). Other writes go through server code using `createAdminClient()`, after checking the caller.
 - RLS helpers live in the `private` schema, which is not exposed by the API.
-- This repo is public. Never commit paid lessons, exercises, tests or solutions; they belong in a separate private repo (to be set up before Phase 2).
+- This repo is public. Never commit paid lessons, exercises, tests or solutions; they belong in the private repo `Education-Platform-Content`, cloned next to this one. The content import reads both and refuses paid exercises found here.
 - After `pnpm db:reset`, run `pnpm db:content` to import `content/` (course outlines, starting prices).
 - Never send solutions to the client. Never expose or commit `SUPABASE_SECRET_KEY`.
 - Ask the owner before changing the hosted Supabase project.

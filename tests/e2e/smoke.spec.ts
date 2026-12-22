@@ -6,6 +6,7 @@ const paths = [
   "/courses",
   "/courses/python-basics",
   "/practice",
+  "/practice/python-basics/py-basics-w1-first-program/py-basics-w1-hello",
   "/pricing",
   "/about",
   "/faq",

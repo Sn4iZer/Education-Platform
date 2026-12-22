@@ -1,0 +1,58 @@
+slug: py-basics-w1-type-error
+lesson: py-basics-w1-input-output
+position: 3
+title:
+  fr: Corrige le TypeError
+  en: Fix the TypeError
+difficulty: 3
+tags:
+  - input
+  - errors
+kind: script
+statement:
+  fr: |-
+    Ce programme doit afficher l'âge de la personne l'année prochaine, mais il s'arrête sur une erreur. Exécute-le, lis le message, puis corrige-le.
+
+    Si elle écrit `20`, il doit afficher :
+
+    ```
+    21
+    ```
+  en: |-
+    This program should print the person's age next year, but it stops with an error. Run it, read the message, then fix it.
+
+    If they type `20`, it should print:
+
+    ```
+    21
+    ```
+starter_code: |
+  age = input("Age: ")
+  next_year = age + 1
+  print(next_year)
+stdin: "20"
+hints:
+  - fr: '`input()` renvoie du texte : ici `"20"`, pas le nombre `20`.'
+    en: '`input()` returns text: here `"20"`, not the number `20`.'
+  - fr: "`int(...)` transforme un texte en nombre entier."
+    en: "`int(...)` turns text into a whole number."
+tests:
+  - kind: visible
+    label: "20"
+    stdin: "20"
+    expected_stdout: "21"
+  - kind: visible
+    label: "17"
+    stdin: "17"
+    expected_stdout: "18"
+  - kind: hidden
+    label: "99"
+    stdin: "99"
+    expected_stdout: "100"
+solution: |
+  age = int(input("Age: "))
+  next_year = age + 1
+  print(next_year)
+explanation:
+  fr: Python refuse d'additionner un texte et un nombre, car le résultat serait ambigu. `int(...)` lève le doute.
+  en: Python refuses to add text and a number, because the result would be ambiguous. `int(...)` removes the doubt.

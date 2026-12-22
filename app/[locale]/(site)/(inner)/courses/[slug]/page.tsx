@@ -76,7 +76,7 @@ export default async function CoursePage({ params }: Props) {
           },
         }}
       />
-      <TrackView event="view_course" course={course.slug} />
+      <TrackView event="view_course" subject={course.slug} />
       <PageHeader
         title={localize(course.title, locale)}
         description={localize(course.summary, locale)}

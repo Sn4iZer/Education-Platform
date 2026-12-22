@@ -41,7 +41,7 @@
   "Home": {
     "title": "Apprends Python sans rester bloqué.",
     "description": "Des explications en darija et en français, des exercices courts et quelqu'un à qui poser tes questions. Pour les étudiants au Maroc.",
-    "status": "La plateforme est en construction. Le catalogue est ouvert, les exercices interactifs arrivent ensuite.",
+    "status": "La plateforme est en construction. Les exercices de la première semaine sont ouverts.",
     "codeLabel": "Exemple de programme Python avec une erreur à la ligne 2",
     "explainTitle": "Ce que ça veut dire",
     "explainBody": "Il manque les deux-points à la fin de la ligne 2. En Python, chaque if se termine par « : ».",
@@ -53,7 +53,7 @@
       },
       {
         "title": "Tu écris du code",
-        "body": "Des exercices du plus simple au plus difficile, directement dans le navigateur dès leur ouverture."
+        "body": "Des exercices du plus simple au plus difficile, directement dans ton navigateur."
       },
       {
         "title": "Tu demandes quand ça bloque",
@@ -93,14 +93,15 @@
   },
   "Practice": {
     "title": "Exercices de Python",
-    "description": "Le catalogue des exercices. L'éditeur pour les résoudre dans le navigateur arrive dans la prochaine version.",
+    "description": "Écris et exécute du Python directement dans ton navigateur, sans rien installer.",
     "difficulty": "Difficulté",
     "topic": "Sujet",
     "all": "Tous",
     "level": "Niveau {level} sur 5",
     "count": "{count, plural, =0 {Aucun exercice} one {# exercice} other {# exercices}}",
     "empty": "Aucun exercice ne correspond à ces filtres.",
-    "reset": "Effacer les filtres"
+    "reset": "Effacer les filtres",
+    "solved": "Réussi"
   },
   "Pricing": {
     "title": "Les tarifs",
@@ -241,7 +242,7 @@
       "sections": [
         {
           "title": "Ce qui est nécessaire",
-          "body": "Un cookie retient la langue que tu as choisie, et ton navigateur garde ta réponse sur la mesure d'audience. Si tu te connectes, des cookies gardent ta session ouverte. Rien de cela ne sert à te suivre."
+          "body": "Un cookie retient la langue que tu as choisie, et ton navigateur garde ta réponse sur la mesure d'audience. Si tu te connectes, des cookies gardent ta session ouverte. Rien de cela ne sert à te suivre. Ton code et les exercices réussis sont aussi gardés dans ton navigateur, pour que tu les retrouves."
         },
         {
           "title": "Avec ton accord",
@@ -313,5 +314,65 @@
     "unlimited": "Sans limite de durée",
     "courses": "Les cours",
     "signOut": "Se déconnecter"
+  },
+  "Exercise": {
+    "metaTitle": "{title} : exercice Python",
+    "metaDescription": "« {title} » : un exercice de Python à résoudre directement dans ton navigateur, avec des indices et une correction automatique.",
+    "allExercises": "Tous les exercices",
+    "run": "Exécuter",
+    "check": "Vérifier",
+    "loading": "Python se prépare. La première fois, environ 6 Mo sont téléchargés.",
+    "running": "Exécution...",
+    "stdin": "Ce que le programme lira avec input(), une réponse par ligne",
+    "output": "Résultat",
+    "noOutput": "(rien n'est affiché)",
+    "truncated": "Le résultat est trop long, la suite est coupée.",
+    "alreadySolved": "Tu as déjà réussi cet exercice.",
+    "passed": "Bravo, tous les tests passent.",
+    "next": "Exercice suivant",
+    "score": "{passed} sur {total} tests réussis",
+    "testPassed": "Réussi",
+    "testFailed": "À corriger",
+    "hiddenTest": "Test caché",
+    "given": "Réponses données au programme",
+    "expected": "Attendu",
+    "actual": "Obtenu",
+    "line": "Ligne {number}.",
+    "hint": "Indice {number}.",
+    "showHint": "{left, plural, one {Voir le dernier indice} other {Voir un indice}}",
+    "lockedTitle": "Cet exercice est réservé aux inscrits",
+    "lockedBody": "La première semaine de chaque cours est gratuite. La suite s'ouvre avec un cours ou l'accès Pro.",
+    "seePrices": "Voir les tarifs",
+    "editor": {
+      "label": "Éditeur de code Python",
+      "indent": "Décaler la ligne vers la droite",
+      "outdent": "Décaler la ligne vers la gauche",
+      "undo": "Annuler",
+      "leaveHint": "Pour sortir de l'éditeur au clavier, appuie sur Échap puis sur Tab.",
+      "reset": "Recommencer"
+    },
+    "failures": {
+      "timeout": "Le programme tournait depuis 10 secondes et a été arrêté. Il contient peut-être une boucle qui ne se termine jamais.",
+      "crash": "Python s'est arrêté de façon inattendue. Il redémarre, tu peux réessayer.",
+      "loadError": "Python n'a pas pu être téléchargé. Vérifie ta connexion et réessaie."
+    },
+    "explanations": {
+      "NameError": "Python ne connaît pas ce nom. Vérifie l'orthographe, les majuscules, et que la variable est créée avant d'être utilisée.",
+      "SyntaxError": "Python n'arrive pas à lire cette ligne. Cherche un symbole oublié ou en trop, parfois sur la ligne juste avant.",
+      "IndentationError": "Les espaces au début de la ligne ne sont pas bons. Le code à l'intérieur d'un bloc est décalé de 4 espaces.",
+      "TypeError": "Cette opération mélange des types incompatibles, par exemple du texte et un nombre. `int(...)` ou `str(...)` peut convertir la valeur.",
+      "IndexError": "Tu demandes une position qui n'existe pas. Dans une liste de 3 éléments, les positions vont de 0 à 2.",
+      "KeyError": "Cette clé n'existe pas dans le dictionnaire. Vérifie son orthographe.",
+      "ValueError": "Le type est bon, mais pas la valeur. Par exemple, `int(\"abc\")` ne peut pas donner un nombre.",
+      "ZeroDivisionError": "On ne peut pas diviser par zéro. Vérifie la valeur du diviseur.",
+      "AttributeError": "Cette valeur ne possède pas ce qui est écrit après le point. Vérifie le nom et le type de la variable.",
+      "ImportError": "Ce module est introuvable. Vérifie son nom.",
+      "EOFError": "Le programme a utilisé `input()` plus de fois qu'il n'y a de réponses. Ajoute une ligne dans la zone prévue.",
+      "RecursionError": "La fonction s'appelle elle-même sans jamais s'arrêter. Il manque un cas où elle s'arrête.",
+      "missingColon": "Il manque les deux-points à la fin de cette ligne. `if`, `for`, `while` et `def` se terminent par `:`.",
+      "unclosedText": "Un texte est ouvert mais pas fermé. Utilise le même guillemet au début et à la fin.",
+      "unclosedBracket": "Une parenthèse ou un crochet est ouvert mais jamais fermé.",
+      "other": "Lis le message et regarde la ligne indiquée."
+    }
   }
 }

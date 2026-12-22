@@ -1,0 +1,47 @@
+slug: py-basics-w1-swap
+lesson: py-basics-w1-variables
+position: 1
+title:
+  fr: Échange deux variables
+  en: Swap two variables
+difficulty: 2
+tags:
+  - variables
+kind: function
+statement:
+  fr: '`first` contient `"atay"` et `second` contient `"qahwa"`. Échange leurs valeurs, sans réécrire les mots `"atay"` et `"qahwa"`.'
+  en: '`first` contains `"atay"` and `second` contains `"qahwa"`. Swap their values, without typing the words `"atay"` and `"qahwa"` again.'
+starter_code: |
+  first = "atay"
+  second = "qahwa"
+
+  # Échange les valeurs ici / Swap the values here
+
+  print(first, second)
+hints:
+  - fr: Si tu écris `first = second`, l'ancienne valeur de `first` est perdue. Il faut la garder quelque part.
+    en: If you write `first = second`, the old value of `first` is lost. Keep it somewhere first.
+  - fr: "Utilise une troisième variable : `temp = first`."
+    en: "Use a third variable: `temp = first`."
+tests:
+  - kind: visible
+    label: first
+    code: assert first == "qahwa"
+  - kind: visible
+    label: second
+    code: assert second == "atay"
+  - kind: hidden
+    label: first + second
+    code: assert first + second == "qahwaatay"
+solution: |
+  first = "atay"
+  second = "qahwa"
+
+  temp = first
+  first = second
+  second = temp
+
+  print(first, second)
+explanation:
+  fr: "`temp` garde la première valeur pendant l'échange. Python permet aussi de l'écrire en une ligne : `first, second = second, first`."
+  en: "`temp` keeps the first value during the swap. Python also lets you write it in one line: `first, second = second, first`."
