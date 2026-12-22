@@ -7,7 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { track } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
-import { initialFormState, type FieldName, type FormState } from "@/lib/forms";
+import {
+  initialFormState,
+  type FieldName,
+  type FormState,
+} from "@/lib/form-state";
 
 type Action = (state: FormState, formData: FormData) => Promise<FormState>;
 

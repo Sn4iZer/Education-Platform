@@ -24,6 +24,19 @@ const serverEnvSchema = z.object({
 
 type EnvInput = Record<string, string | undefined>;
 
+/**
+ * Canonical links must never point to localhost once deployed, so fall back to
+ * the production domain that Vercel provides.
+ */
+export function resolveSiteUrl(input: EnvInput): string | undefined {
+  const configured = input.NEXT_PUBLIC_SITE_URL;
+  const domain = input.VERCEL_PROJECT_PRODUCTION_URL;
+  if (domain && (!configured || configured.includes("localhost"))) {
+    return `https://${domain}`;
+  }
+  return configured || undefined;
+}
+
 function parse<T extends z.ZodType>(schema: T, input: EnvInput): z.infer<T> {
   const result = schema.safeParse(input);
   if (!result.success) {
@@ -35,7 +48,10 @@ function parse<T extends z.ZodType>(schema: T, input: EnvInput): z.infer<T> {
 }
 
 export const parsePublicEnv = (input: EnvInput) =>
-  parse(publicEnvSchema, input);
+  parse(publicEnvSchema, {
+    ...input,
+    NEXT_PUBLIC_SITE_URL: resolveSiteUrl(input),
+  });
 
 export const parseServerEnv = (input: EnvInput) =>
   parse(serverEnvSchema, input);
