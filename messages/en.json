@@ -1,15 +1,239 @@
 {
   "Metadata": {
-    "description": "Learn Python, data and machine learning."
-  },
-  "Home": {
-    "title": "Coming soon",
-    "description": "A platform to learn Python, data and machine learning, designed for Moroccan students."
+    "description": "Learn Python, data and machine learning with clear explanations made for students in Morocco."
   },
   "LanguageSwitcher": {
     "label": "Choose a language",
     "fr": "Français",
     "en": "English",
     "ar": "العربية"
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "skip": "Skip to content",
+    "courses": "Courses",
+    "practice": "Exercises",
+    "pricing": "Pricing",
+    "faq": "FAQ"
+  },
+  "Footer": {
+    "label": "Site links",
+    "tagline": "Python, data and ML, clearly explained.",
+    "about": "About",
+    "contact": "Contact",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "refunds": "Refunds",
+    "cookies": "Cookies"
+  },
+  "Common": {
+    "practiceCta": "See the free exercises",
+    "coursesCta": "See the courses",
+    "whatsappCta": "Ask a question on WhatsApp",
+    "whatsappMessage": "Hello, I have a question about the Python courses.",
+    "free": "Free",
+    "locked": "Enrolled students only",
+    "backHome": "Back to home",
+    "untranslated": "This page is not available in Arabic yet."
+  },
+  "Home": {
+    "title": "Learn Python without getting stuck.",
+    "description": "Explanations in Darija and French, short exercises, and someone to ask when you need help. For students in Morocco.",
+    "status": "The platform is being built. The catalog is open, and interactive exercises come next.",
+    "codeLabel": "Example Python program with an error on line 2",
+    "explainTitle": "What it means",
+    "explainBody": "Line 2 is missing a colon at the end. In Python, every if ends with “:”.",
+    "howTitle": "How it works",
+    "how": [
+      {
+        "title": "You read a short lesson",
+        "body": "One idea at a time, with an example you can try yourself."
+      },
+      {
+        "title": "You write code",
+        "body": "Exercises from easy to hard, right in your browser once they open."
+      },
+      {
+        "title": "You ask when you get stuck",
+        "body": "A real person answers, in Darija or French."
+      }
+    ],
+    "coursesTitle": "Start with the basics",
+    "practiceTitle": "The first week is free",
+    "practiceBody": "Printing, variables, arithmetic, input: this is where you will start.",
+    "askTitle": "A question before you start?",
+    "askBody": "Tell us what you study and where you are stuck. We will tell you honestly whether the course is right for you."
+  },
+  "Start": {
+    "title": "Where do you want to start?",
+    "description": "Python, data and ML for students in Morocco."
+  },
+  "Courses": {
+    "title": "Courses",
+    "description": "Each course starts from a clear level and ends with a project you built."
+  },
+  "Course": {
+    "level": "Level",
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced",
+    "duration": "Length",
+    "weeks": "{count, plural, one {# week} other {# weeks}}",
+    "rhythm": "Pace",
+    "sessions": "{count, plural, one {# session a week} other {# sessions a week}}",
+    "outcomes": "What you will be able to do",
+    "prerequisites": "What you need",
+    "syllabus": "Syllabus",
+    "minutes": "{count} min",
+    "details": "See the syllabus",
+    "joinTitle": "Want to join the first group?",
+    "joinBody": "Dates are not set yet. Write to us to say you are interested and ask your questions."
+  },
+  "Practice": {
+    "title": "Python exercises",
+    "description": "The exercise catalog. The editor for solving them in your browser arrives in the next version.",
+    "difficulty": "Difficulty",
+    "topic": "Topic",
+    "all": "All",
+    "level": "Level {level} of 5",
+    "count": "{count, plural, =0 {No exercises} one {# exercise} other {# exercises}}",
+    "empty": "No exercise matches these filters.",
+    "reset": "Clear filters"
+  },
+  "Pricing": {
+    "title": "Pricing",
+    "description": "The first week of every course is free. The rest depends on how much help you want.",
+    "indicative": "Indicative prices. Enrolment is not open yet, and we will confirm the final price before you pay anything.",
+    "month": "per month",
+    "quarter": "for 3 months",
+    "freeName": "First week",
+    "freeDescription": "The lessons and exercises from the first week of every course."
+  },
+  "About": {
+    "title": "About",
+    "description": "Why this platform exists.",
+    "paragraphs": [
+      "Many students learn Python from tutorials in a language that is not their own, then find themselves alone as soon as an error appears.",
+      "This platform brings three things together: explanations in Darija and French, short exercises, and a person to ask for help.",
+      "It is built by one person, a Python and data tutor, one step at a time. You can follow its progress and say what is missing."
+    ],
+    "honestyTitle": "What we do not do",
+    "honestyBody": "We do not do your homework or graded projects for you. We help you understand them and build them yourself."
+  },
+  "Faq": {
+    "title": "Frequently asked questions",
+    "description": "Short answers to what people ask before starting.",
+    "items": [
+      {
+        "q": "Do I need to know how to program already?",
+        "a": "No. The Python Basics course starts from zero."
+      },
+      {
+        "q": "What language are the courses in?",
+        "a": "Spoken explanations are in Darija. Written material is in French and English, and code keywords stay in English, as they do at university and at work."
+      },
+      {
+        "q": "Can I learn on my phone?",
+        "a": "The site is designed for phones. A computer is still more comfortable for longer projects."
+      },
+      {
+        "q": "When does the first group start?",
+        "a": "The date is not set yet. Write to us on WhatsApp and we will let you know."
+      },
+      {
+        "q": "How do payments work?",
+        "a": "Paid enrolment is not open yet. Payment methods will be listed here before it opens."
+      },
+      {
+        "q": "Can you do my university project?",
+        "a": "No. We can guide you while you build it, review your code and explain what is blocking you."
+      }
+    ]
+  },
+  "Contact": {
+    "title": "Contact",
+    "description": "The easiest way to reach us is WhatsApp.",
+    "body": "Tell us your level, what you study and where you are stuck. If you have an error, copy the full message.",
+    "phone": "Number",
+    "unavailable": "WhatsApp contact will be available soon."
+  },
+  "Legal": {
+    "draft": "Draft version, to be reviewed before enrolment opens.",
+    "terms": {
+      "title": "Terms of use",
+      "sections": [
+        {
+          "title": "The service",
+          "body": "The platform offers courses, exercises and guidance in Python, data and machine learning."
+        },
+        {
+          "title": "Who can use it",
+          "body": "The service is for people aged 18 and over."
+        },
+        {
+          "title": "Using the material",
+          "body": "The material is for your personal learning. You may not resell or republish it."
+        },
+        {
+          "title": "Academic integrity",
+          "body": "We do not complete graded work on behalf of students. Guidance is there to help you understand and build things yourself."
+        },
+        {
+          "title": "Session recordings",
+          "body": "A live session is only recorded with the participants' consent, requested before enrolment and repeated at the start of the session."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "sections": [
+        {
+          "title": "Today",
+          "body": "The site does not offer accounts or forms yet, and uses no analytics tool."
+        },
+        {
+          "title": "WhatsApp",
+          "body": "If you write to us on WhatsApp, we see your number, profile name and messages. We only use them to answer you."
+        },
+        {
+          "title": "Hosting",
+          "body": "The site is hosted by Vercel and its data by Supabase. Like any host, they may process technical data such as IP addresses."
+        },
+        {
+          "title": "Your rights",
+          "body": "You can ask to see, correct or delete your data by contacting us."
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Refund policy",
+      "sections": [
+        {
+          "title": "After the first session",
+          "body": "If the first session of a course is not right for you, you will be able to ask for a refund. The exact time limit will be stated here before enrolment opens."
+        },
+        {
+          "title": "How to ask",
+          "body": "Contact us with your order reference."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "sections": [
+        {
+          "title": "Necessary cookie",
+          "body": "One cookie remembers the language you chose. It is not used to track you."
+        },
+        {
+          "title": "Analytics",
+          "body": "No analytics or advertising cookies are used at the moment. If that changes, we will ask for your consent first."
+        }
+      ]
+    }
+  },
+  "NotFound": {
+    "title": "This page does not exist",
+    "description": "The link may be old or copied incorrectly."
   }
 }

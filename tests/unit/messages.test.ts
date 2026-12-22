@@ -20,8 +20,16 @@ const keys = (value: object) =>
     .sort();
 
 describe("messages", () => {
-  it.each(routing.locales)("%s has the same keys as French", (locale) => {
-    expect(keys(messages[locale])).toEqual(keys(fr));
+  it("English has the same keys as French", () => {
+    expect(keys(en)).toEqual(keys(fr));
+  });
+
+  it("every Arabic section is complete (missing sections fall back to French)", () => {
+    for (const [section, content] of Object.entries(ar)) {
+      expect(keys(content), section).toEqual(
+        keys(fr[section as keyof typeof fr]),
+      );
+    }
   });
 
   it.each(routing.locales)("%s has no empty strings", (locale) => {
