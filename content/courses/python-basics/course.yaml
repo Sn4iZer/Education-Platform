@@ -1,0 +1,131 @@
+slug: python-basics
+position: 1
+level: beginner
+duration_weeks: 8
+sessions_per_week: 1
+is_published: true
+title: { fr: Les bases de Python, en: Python Basics }
+summary:
+  fr: Pars de zéro et termine avec un mini-projet que tu as écrit toi-même.
+  en: Start from zero and finish with a mini project you wrote yourself.
+outcomes:
+  fr:
+    - Écrire un programme Python complet, du premier print au mini-projet
+    - Utiliser les conditions, les boucles et les fonctions sans copier-coller
+    - Organiser des données avec des listes et des dictionnaires
+    - Lire un message d'erreur et corriger le problème toi-même
+  en:
+    - Write a complete Python program, from your first print to a mini project
+    - Use conditions, loops and functions without copy-pasting
+    - Organise data with lists and dictionaries
+    - Read an error message and fix the problem yourself
+prerequisites:
+  fr:
+    - Aucune expérience en programmation
+    - Un ordinateur ou un téléphone avec une connexion internet
+  en:
+    - No programming experience
+    - A computer or phone with an internet connection
+modules:
+  - slug: 01-getting-started
+    title: { fr: Premiers pas, en: Getting started }
+    lessons:
+      - slug: py-basics-w1-first-program
+        title: { fr: Ton premier programme, en: Your first program }
+        is_free: true
+        minutes: 30
+        exercises:
+          - slug: py-basics-w1-hello
+            title: { fr: Dis bonjour, en: Say hello }
+            difficulty: 1
+            tags: [print]
+          - slug: py-basics-w1-three-lines
+            title: { fr: Trois lignes à afficher, en: Print three lines }
+            difficulty: 1
+            tags: [print]
+          - slug: py-basics-w1-fix-quotes
+            title: { fr: Répare les guillemets, en: Fix the quotes }
+            difficulty: 1
+            tags: [print, errors]
+      - slug: py-basics-w1-variables
+        title: { fr: Variables et types, en: Variables and types }
+        is_free: true
+        minutes: 40
+        exercises:
+          - slug: py-basics-w1-swap
+            title: { fr: Échange deux variables, en: Swap two variables }
+            difficulty: 2
+            tags: [variables]
+          - slug: py-basics-w1-rectangle
+            title: { fr: Aire d'un rectangle, en: Area of a rectangle }
+            difficulty: 1
+            tags: [variables, arithmetic]
+          - slug: py-basics-w1-minutes
+            title: { fr: Minutes en heures, en: Minutes to hours }
+            difficulty: 2
+            tags: [arithmetic]
+          - slug: py-basics-w1-average
+            title: { fr: Moyenne de trois notes, en: Average of three grades }
+            difficulty: 2
+            tags: [variables, arithmetic]
+      - slug: py-basics-w1-input-output
+        title: { fr: Entrées et sorties, en: Input and output }
+        is_free: true
+        minutes: 40
+        exercises:
+          - slug: py-basics-w1-greeting
+            title: { fr: Salutation personnalisée, en: Personal greeting }
+            difficulty: 1
+            tags: [input, f-strings]
+          - slug: py-basics-w1-receipt
+            title: { fr: Ticket de caisse en dirhams, en: Receipt in dirhams }
+            difficulty: 3
+            tags: [input, f-strings, arithmetic]
+          - slug: py-basics-w1-type-error
+            title: { fr: Corrige le TypeError, en: Fix the TypeError }
+            difficulty: 3
+            tags: [input, errors]
+  - slug: 02-conditions
+    title: { fr: Conditions et logique, en: Conditions and logic }
+    lessons:
+      - slug: py-basics-w2-conditions
+        title: { fr: "if, elif et else", en: "if, elif and else" }
+  - slug: 03-loops
+    title: { fr: Les boucles, en: Loops }
+    lessons:
+      - slug: py-basics-w3-loops
+        title: { fr: "for, while et range", en: "for, while and range" }
+  - slug: 04-strings-lists
+    title: { fr: Chaînes et listes, en: Strings and lists }
+    lessons:
+      - slug: py-basics-w4-strings-lists
+        title: { fr: Découper et transformer, en: Slicing and transforming }
+  - slug: 05-dictionaries
+    title:
+      {
+        fr: "Dictionnaires, tuples et ensembles",
+        en: "Dictionaries, tuples and sets",
+      }
+    lessons:
+      - slug: py-basics-w5-dictionaries
+        title: { fr: Compter et regrouper, en: Counting and grouping }
+  - slug: 06-functions
+    title: { fr: Fonctions et modules, en: Functions and modules }
+    lessons:
+      - slug: py-basics-w6-functions
+        title: { fr: Écrire du code réutilisable, en: Writing reusable code }
+  - slug: 07-files-errors
+    title: { fr: Fichiers et exceptions, en: Files and exceptions }
+    lessons:
+      - slug: py-basics-w7-files-errors
+        title:
+          {
+            fr: "Lire, écrire et gérer les erreurs",
+            en: "Reading, writing and handling errors",
+          }
+  - slug: 08-mini-project
+    title: { fr: Mini-projet, en: Mini project }
+    lessons:
+      - slug: py-basics-w8-mini-project
+        title:
+          { fr: Construis ton propre programme, en: Build your own program }

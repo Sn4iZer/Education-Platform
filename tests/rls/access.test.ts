@@ -397,6 +397,76 @@ describe("entitlements", () => {
   });
 });
 
+describe("products and prices", () => {
+  const slug = `product-${randomUUID()}`;
+
+  beforeAll(async () => {
+    const products = await must(
+      service
+        .from("products")
+        .insert([
+          { slug, kind: "cohort", name: { fr: "Test" }, active: true },
+          {
+            slug: `${slug}-old`,
+            kind: "cohort",
+            name: { fr: "Test" },
+            active: false,
+          },
+        ])
+        .select("id"),
+    );
+    await must(
+      service
+        .from("prices")
+        .insert(
+          products.flatMap(({ id }) => [
+            {
+              product_id: id,
+              currency: "MAD",
+              amount_minor: 60000,
+              active: true,
+            },
+            {
+              product_id: id,
+              currency: "MAD",
+              amount_minor: 50000,
+              active: false,
+            },
+          ]),
+        )
+        .select(),
+    );
+  });
+
+  afterAll(async () => {
+    await must(
+      service.from("products").delete().like("slug", `${slug}%`).select(),
+    );
+  });
+
+  const read = (client: Client) =>
+    must(
+      client
+        .from("products")
+        .select("slug, prices (amount_minor)")
+        .like("slug", `${slug}%`),
+    );
+
+  it.each(["visitor", "student"] as const)(
+    "%s sees only active products and prices",
+    async (role) => {
+      expect(await read(clients[role])).toEqual([
+        { slug, prices: [{ amount_minor: 60000 }] },
+      ]);
+    },
+  );
+
+  it("admin sees inactive ones too", async () => {
+    const products = await read(clients.admin);
+    expect(products.map(({ prices }) => prices.length)).toEqual([2, 2]);
+  });
+});
+
 describe("private operations data", () => {
   const key = `test-${randomUUID()}`;
   const contact = { email: `${randomUUID()}@example.test` };
