@@ -1,0 +1,8 @@
+.next
+AGENTS.md
+BUILD_BRIEF.md
+Marketing
+lib/supabase/database.types.ts
+next-env.d.ts
+pnpm-lock.yaml
+supabase/.temp
